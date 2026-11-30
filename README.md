@@ -16,6 +16,7 @@
 | 专业能力 | [.agents/skills/README.md](.agents/skills/README.md) | 可复用 Skills 与来源记录 |
 | 产物模板 | [.agents/templates/README.md](.agents/templates/README.md) | 项目级产物结构 |
 | 长期知识组织 | [docs/README.md](docs/README.md) | 通用目录，待项目填写 |
+| 工程规范 | [docs/standards/README.md](docs/standards/README.md) | 通用工程与 Git 基线，项目可适配 |
 | 工作项管理 | [work/README.md](work/README.md) | 通用状态、恢复与归档规则 |
 
 ## 使用方式
@@ -30,5 +31,6 @@
 ## 状态说明
 
 - 本模板的 Workflow、Scenario、Routing 和 Context Protocol 为初版建设成果，尚未经过真实项目全链路验证。
+- 工程规范是模板基线，实际项目可按技术栈、团队和发布形态适配；具体工具和阈值不预设在通用模板中。
 - 静态文档评审、示例和模拟材料不代表真实项目验证成功。
 - 第三方 Skills 保留各自许可与来源记录；使用前请核对 [.agents/skills/SOURCES.md](.agents/skills/SOURCES.md)。

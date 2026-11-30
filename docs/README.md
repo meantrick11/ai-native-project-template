@@ -10,7 +10,7 @@
 | `domain/` | 领域语义、统一语言、业务规则、领域边界 | 待项目填写 |
 | `architecture/` | 系统架构、关键边界、质量属性约束、部署运行方式 | 待项目填写 |
 | `modules/` | 模块职责、接口约定、依赖规则 | 待项目填写 |
-| `standards/` | 工程标准：Repository/工程结构、测试、构建、CI/CD、配置、质量门禁等 | 待项目填写 |
+| `standards/` | 工程标准：Repository/工程结构、代码质量、测试、安全、依赖、Git、CI/CD、配置、质量门禁等 | [规范索引](standards/README.md)；采用 Conventional Commits 1.0.0、SemVer 2.0.0（按发布形态）、GitHub Flow 参考 |
 | `design/` | 交互与体验设计的长期约定 | 待项目填写 |
 | `discovery/` | 尚未解决的问题和拟开展的验证 | 待项目填写 |
 | `decisions/` | 重要决定、依据及状态演变 | 待项目填写 |
@@ -35,3 +35,5 @@
 ## 按任务阅读
 
 产品定位读 `product/`；领域语义读 `domain/`；系统架构、工程标准和模块约定读 `architecture/`、`standards/`、`modules/`；交互设计读 `design/`；验证或未知问题读 `discovery/`；取舍与状态读 `decisions/`。涉及多个范围时再沿文档链接扩展，不要求每次读完整个目录。具体工作项先从 [`work/`](../work/README.md) 定位。
+
+外部标准的版本、来源和许可记录在 [standards/git.md](standards/git.md) 的“参考标准”部分；正文为项目自有表述，不复制外部标准全文。
