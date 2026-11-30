@@ -4,7 +4,7 @@
 
 > 把原本需要人反复提供的项目上下文、专业方法、工程要求、产物结构、质量门禁和工作状态，转化为 Agent 可以自主发现和使用的项目资产。
 
-**V0.1 baseline** · 11 Workflows · 5 Scenarios · 57 Skills · 可执行，尚未经过真实项目全链路验证。
+**V0.2.0 — Integrated Foundation** · 11 Workflows · 5 Scenarios · 57 Skills · 静态与模拟检查通过，尚未经过真实项目端到端验证。
 
 ---
 
@@ -221,8 +221,11 @@ work/active/REQ-001-taskflow/
 
 ## Current Status
 
+**V0.2.0 — Integrated Foundation** 是阶段性集成基线：用于确认框架连接关系、发布状态和可继续实践的基础，不是经过真实项目完整验证的成熟版本。
+
 | 能力 | 状态 |
 |---|---|
+| 阶段性版本 | v0.2.0 Integrated Foundation（集成基线；非真实项目验证成熟版） |
 | 启动与协作原则（`AGENTS.md`） | V0.1 基线 |
 | Routing | V0.1 冻结，待真实任务验证 |
 | Context Protocol | V0.1 冻结，待真实工作验证 |
