@@ -36,7 +36,7 @@ SPEC 或等效设计结论是 Implementation Planning 的主要输入；简单�
 按项目 [AGENTS.md](../../../AGENTS.md) 和[上下文协议](../../context-protocol.md)读取：
 
 - 已确认的有效实施依据（按工作类型见第 1 节）、验收标准、范围、约束和未决事项。
-- 现有项目文档：产品、领域、决策、标准、已有架构与模块说明。
+- 现有项目文档：产品、领域、决策、标准、已有架构、模块说明与交互/体验约定。
 - 适用工程规范：`docs/standards/README.md` 及其索引的工程、Git 和项目专属规范。
 - 如已有已确认 Architecture Design / Domain Design：加载 `architecture.md`、`docs/architecture/`、`docs/standards/`、`docs/modules/`、`docs/domain/` 及其约束；系统边界、关键质量属性、技术选型、工程基础和领域语义以其为准，不重新定义。
 - 代码库现状：相关入口、模块、调用链、接口、数据结构、配置、测试、构建与运行方式。

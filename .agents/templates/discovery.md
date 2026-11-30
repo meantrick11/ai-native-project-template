@@ -156,7 +156,7 @@
 
 ### 7.2 未确认/待决
 
-- 写入 `docs/discovery/open-questions.md` 或保留在工作项的项：
+- 跨工作项长期未决项写入 `docs/discovery/open-questions.md`；本次探索特有事项留在工作项：
 - 需要用户确认的项：
 
 ### 7.3 Product Definition 交接

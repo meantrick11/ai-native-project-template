@@ -56,10 +56,11 @@ Architecture Design 在 Product Definition、Domain Design 和必要的 Requirem
 按项目 [AGENTS.md](../../../AGENTS.md)、[上下文协议](../../context-protocol.md)、[文档地图](../../../docs/README.md)和[工作区说明](../../../work/README.md)读取：
 
 - Product Definition、Discovery 认知、产品能力结构和核心场景。
+- `docs/discovery/` 跨工作项待决问题和验证计划（如有）。
 - 已确认 Domain Design（如有）：统一语言、核心概念/规则、领域边界和下游约束；无独立领域设计时，使用 Product Definition / Requirement 中的业务语义并标注依据。
 - 已确认 Requirement（如有）：功能范围、验收标准、NFR、约束和未决事项。
 - `docs/architecture/` 现有系统架构、边界、质量属性约束和部署运行方式。
-- `docs/standards/` 现有工程标准：Repository/工程结构、测试、构建、CI/CD、配置/密钥、质量门禁等。
+- `docs/standards/README.md` 及其索引的现有工程标准：Repository/工程结构、测试、构建、CI/CD、配置/密钥、质量门禁等。
 - `docs/modules/` 现有模块职责、接口约定和依赖规则。
 - `docs/decisions/` 现有架构/技术决策、ADR 和替代方案。
 - 现有代码、仓库结构、构建/测试/CI 配置、运行数据、监控和运维资料（如有），作为现状证据。
@@ -249,9 +250,9 @@ Architecture Design 完成，意味着系统架构、工程基础设计、架构
 
 - 默认在架构设计完成后停止，汇报基线状态、已确认架构/工程基础/约束、证据/验证、风险/未决事项和建议下一步。
 - 用户未明确授权时，询问下一步；不自动进入需求、技术设计、工程初始化或实施。
-- 后续阶段根据 Scenario 选择：需要明确功能范围时进入 Requirement Definition；已有明确需求/SPEC 时进入 Technical Design；小范围改动可跳过 Architecture Design 并说明原因。
+- 后续阶段根据 Scenario 选择：需要明确功能范围时进入 [Requirement Definition](../requirement/WORKFLOW.md)；已有明确需求/SPEC 时进入 [Technical Design](../technical-design/WORKFLOW.md)；小范围改动可跳过 Architecture Design 并说明原因。
 - 已确认架构作为 Requirement、Technical Design、Implementation 和 Verification 的系统级约束；系统边界、关键质量属性、技术选型、工程基础或数据所有权变化时，返回 Architecture Design 确认并更新基线。
 - 架构约束不合理或无法实施时，下游记录变更请求、影响和证据，返回 Architecture Design 修订；不允许下游静默改变。
-- Greenfield 的架构基线是后续 Engineering Initialization Scenario 的输入；工程初始化通过现有 Implementation Planning、Implementation、Verification 和 Consolidation 组合完成，不新增独立 Workflow。Brownfield 的迁移/改造通过 Requirement、Technical Design 和 Implementation Planning 按渐进策略推进，不强制推倒重来。
+- Greenfield 的架构基线是后续 [Engineering Initialization Scenario](../../scenarios/engineering-initialization.md) 的输入；工程初始化通过现有 Implementation Planning、Implementation、Verification 和 Consolidation 组合完成，不新增独立 Workflow。Brownfield 的迁移/改造通过 Requirement、Technical Design 和 Implementation Planning 按渐进策略推进，不强制推倒重来。
 - 核心领域语义变化返回 Domain Design；需求范围/验收变化返回 Requirement Definition；下游不得静默修改。
 - 架构基线确认不等于工程初始化授权、实施授权或发布授权；实施、发布和权限变更按项目规则取得明确授权。

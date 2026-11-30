@@ -218,6 +218,6 @@
 
 - 更新到 `docs/product/` 的认知：
 - 更新到 `docs/decisions/` 的决策：
-- 留给 `docs/discovery/open-questions.md` / `validation-plan.md` 的事项：
+- 留给 `docs/discovery/open-questions.md` / `validation-plan.md` 的跨工作项长期事项：
 - 后续阶段上下文：Domain Design / Architecture Design / Requirement Definition 所需输入
 - 未具备的输入/下一步：

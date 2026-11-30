@@ -176,7 +176,7 @@ DDD 技能默认使用代码/GLOSSARY/ADR 等工程约定；本项目以 `docs/d
 - 按需完成 `domain-design.md`：领域范围、统一语言、概念/对象/关系、规则/不变量、生命周期/事件、边界/上下文、验证与评审。
 - 已确认核心领域模型、术语、规则、边界和图表更新到 `docs/domain/` 对应权威文档；探索性模型/图表留在工作项。
 - 如已创建工作项，更新 `index.md`：领域设计状态、待确认和下一步；未创建工作项时不强制更新。
-- 重要领域语义/边界决策进入决策记录（如适用）；未决问题进入 `docs/discovery/open-questions.md`。
+- 重要领域语义/边界决策进入决策记录（如适用）；跨工作项长期未决问题进入 `docs/discovery/open-questions.md`，当前领域设计问题留在工作项。
 - 图表按需放 `assets/diagrams/`；已确认图随权威文档维护，探索图留工作项。
 
 ### 6.2 Project Context Updates
@@ -193,7 +193,7 @@ Domain Design 完成，意味着领域范围、统一语言、概念/对象/关�
 
 - 默认在领域设计完成后停止，汇报基线状态、已确认模型、证据/反例、未决事项和建议下一步。
 - 用户未明确授权时，询问下一步；不自动创建需求、架构或技术设计。
-- 后续阶段不硬编码为单一 Workflow：根据 Scenario 和项目成熟度，将领域设计作为长期上下文交给 Architecture Design、Requirement Definition 或 Technical Design；具体阶段由用户和项目状态决定。
+- 后续阶段不硬编码为单一 Workflow：根据 Scenario 和项目成熟度，将领域设计作为长期上下文交给 [Architecture Design](../architecture-design/WORKFLOW.md)、[Requirement Definition](../requirement/WORKFLOW.md) 或 [Technical Design](../technical-design/WORKFLOW.md)；具体阶段由用户和项目状态决定。
 - 已确认领域模型作为后续阶段的语义基线；下游可补充实现细节，但核心术语、规则、关系、生命周期或边界需要改变时，返回 Domain Design 确认并更新基线，再同步受影响的 Requirement、Architecture、Technical Design、Implementation 和 Verification 文档。
 - 下游发现领域模型与场景/实现冲突时，记录变更请求、影响和证据，不静默修改领域语义，也不在后续文档中另建一套术语或规则。
 - 领域设计未获确认、存在关键语义冲突或阻塞性边界问题时，标记 Draft/Blocked，不伪装为基线。

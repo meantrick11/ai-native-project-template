@@ -98,6 +98,7 @@ Discovery 可以发生在正式工作项之前；只有在产生需要持续维�
 | 概念原型 | [prototype](../../skills/prototype/SKILL.md) | 需要低成本验证交互/状态模型/概念方向时；不进入生产代码 |
 | 探索性表达/可行性 | [interactive-graph-visualization](../../skills/interactive-graph-visualization/SKILL.md)、[flow-diagram](../../skills/flow-diagram/SKILL.md)、原生分析 | 概念模型、产品能力地图、信息架构草图、交互原型或初步技术可行性分析；只辅助探索，不建立正式基线 |
 | 记录表达 | [technical-writing](../../skills/technical-writing/SKILL.md) | 编写 Discovery 记录、来源说明或交接时 |
+| 结构契约 | [Discovery 模板](../../templates/discovery.md) | 探索记录的结构标准；Skill 内部模板不替代 |
 | 外部研究 | 项目可用的浏览器/搜索/数据库工具 | 市场、竞品、行业和现有方案研究；来源、日期和适用范围必须记录 |
 
 方法参考（未作为项目 Skill 安装）：BMAD Method 的 `bmad-agent-analyst`、`bmad-brainstorming`、`bmad-deep-recon` 提供业务分析、头脑风暴和决策级研究流程，但依赖 BMAD runtime/`_bmad` 脚本，未直接安装；Dean Peters Product-Manager-Skills 的问题框定、发现流程、JTBD、竞品/市场研究内容质量高，但仓库为 CC BY-NC-SA 4.0，未复制到项目。其方法可作为研究参考，具体产出遵循本项目文档和来源规则。
@@ -130,7 +131,7 @@ Discovery 可以发生在正式工作项之前；只有在产生需要持续维�
 - 按需完成 `discovery.md`：问题框定、事实/观点/推断/假设、研究来源、机会/候选方向、方向决策与证据状态、认知缺口和下一步。
 - 如已创建或决定创建持续工作项，更新 `index.md`：探索阶段、已确认认知、待确认事项和下一步；未创建工作项时不强制更新。
 - 已确认且长期有效的项目认知更新到 `docs/product/`、`docs/discovery/`、`docs/decisions/` 的对应权威文档；未确认内容留在工作项。
-- 未解决问题写入 `docs/discovery/open-questions.md`；需要验证的方向写入 `docs/discovery/validation-plan.md`（按现有文档职责）。
+- 跨工作项长期未决问题写入 `docs/discovery/open-questions.md`，跨工作项验证计划写入 `docs/discovery/validation-plan.md`（按现有文档职责）；本次探索特有的问题和假设留在工作项。
 - 概念模型、能力地图、信息架构草图、原型和初步可行性分析保留在探索记录/工作项，不作为正式产品/领域/架构基线。
 - 不强制生成市场研究报告、竞品报告或大量访谈记录；研究深度与实际问题和证据需求匹配。
 
@@ -148,7 +149,7 @@ Discovery 完成，意味着问题、用户/机会、证据和认知缺口足以
 
 - 默认在本次探索完成后停止，汇报已确认认知、关键假设、来源、未解决问题和建议下一步。
 - 用户未明确授权时，询问是否进入 [Product Definition V0.1](../product-definition/WORKFLOW.md)；进入前需满足其证据/确认条件，不能假装已进入或已完成产品定义。
-- 如用户明确跳过 Product Definition 进入 Requirement Definition，需说明产品定义阶段未执行，并确认目标用户、问题/机会、价值和证据基础足够。
+- 如用户明确跳过 Product Definition 进入 [Requirement Definition](../requirement/WORKFLOW.md)，需说明产品定义阶段未执行，并确认目标用户、问题/机会、价值和证据基础足够。
 - 若认知基础不足，列出需要补充的研究、访谈、实验或证据，不强行进入下一阶段。
 - 已确认项目认知需用户确认；Agent 推断、模拟材料和待验证假设不得写成项目事实。
 - 后续阶段未建设时，不自动创建临时流程绕过项目规范。

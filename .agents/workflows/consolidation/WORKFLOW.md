@@ -16,7 +16,7 @@
 |---|---|---|
 | 长期文档更新 | `docs/` 对应权威文档 | 产品、领域、架构、模块、工程规范等当前有效认知；可含已确认未实现目标，但标注状态 |
 | 决策记录 | `docs/decisions/decision-log.md` 及 ADR（按需） | 已确认且长期有效的决策 |
-| 待决事项 | `docs/discovery/open-questions.md` | 未解决认知、设计冲突、待确认问题 |
+| 待决事项 | `docs/discovery/open-questions.md` | 跨工作项长期未决的认知、设计冲突和待确认问题 |
 | 后续工作 | `work/backlog.md` | 尚未进入执行的候选工作 |
 | 工作项状态 | `work/active/<工作项 ID>/index.md` | 阶段、归并结论摘要、遗留链接、归档状态 |
 | 归档 | 按工作项管理规范 | 整体状态、历史契约和证据可追溯 |
@@ -41,7 +41,7 @@ Consolidation 支持多种工作场景，按实际材料加载和核对：
 通用上下文：
 
 - 当前工作项 `index.md`、实际产生的执行记录、验证/交付结论和证据（存在则读取）。
-- `docs/README.md` 及产品、领域、架构、决策、发现文档的当前内容。
+- `docs/README.md` 及产品、领域、架构、模块、工程标准（从 `docs/standards/README.md` 进入）、交互设计、决策、发现文档的当前内容。
 - 项目上下文协议、文档权威边界、决策记录、待决问题和 backlog。
 - 工作项管理/归档规范、后续工作项。
 - 本次工作中已确认的目标设计、实际实现、已验证能力、已发布能力、已业务验收能力和研究结论。
@@ -71,7 +71,7 @@ Consolidation 支持多种工作场景，按实际材料加载和核对：
 
 | 遗留性质 | 唯一权威位置 | 其他位置 |
 |---|---|---|
-| 未解决的认知/设计冲突、待确认问题 | `docs/discovery/open-questions.md` | index 只链接，不复制内容 |
+| 跨工作项长期未解决的认知/设计冲突、待确认问题 | `docs/discovery/open-questions.md` | index 只链接，不复制内容 |
 | 尚未进入执行的候选工作 | `work/backlog.md` | index 只链接，不复制内容 |
 | 已确认的长期决策 | `docs/decisions/decision-log.md` / ADR | index 只链接，不复制内容 |
 | 当前工作项状态、下一步、归档状态 | `work/active/<工作项 ID>/index.md` | 其他位置不重复维护状态 |
@@ -126,7 +126,7 @@ Consolidation 不引入专用知识库或经验库工具。未找到同时满足
 ### 6.1 产物与状态更新
 
 - 更新 `docs/` 对应权威文档：产品、领域、架构、模块、工程规范及必要图表；已确认未实现目标标注实际状态和依据。
-- 更新 `docs/decisions/decision-log.md` 和 ADR（如适用）；未决冲突写入 `docs/discovery/open-questions.md`。
+- 更新 `docs/decisions/decision-log.md` 和 ADR（如适用）；跨工作项长期未决冲突写入 `docs/discovery/open-questions.md`。
 - 后续工作写入 `work/backlog.md`；每项只在一个权威位置维护，`index.md` 只保留摘要和链接。
 - 更新当前工作项 `index.md`：归并结论摘要、文档更新链接、遗留链接和归档状态。
 - 按工作项管理规范归档；只更新状态、结论和引用，保留历史需求/设计契约/执行事实；移动后检查链接、证据和引用有效性。
@@ -145,7 +145,7 @@ Consolidation 不引入专用知识库或经验库工具。未找到同时满足
 Consolidation 完成，意味着长期文档已校准、决策/待决已更新、遗留已处理、工作项状态/归档已记录；不代表新的发布或业务验收。
 
 - 默认在归并和归档完成后停止，汇报更新了哪些文档、处理了哪些冲突、遗留事项、归档结果和引用校验。
-- 需要新需求/后续工作时，从 backlog 或新工作项进入 Requirement，不把建议直接当需求。
+- 需要新需求/后续工作时，从 backlog 或新工作项进入 [Requirement](../requirement/WORKFLOW.md)，不把建议直接当需求。
 - 存在未完成必要验收或阻塞时，不按完整交付归档；保留活动状态或按规范记录未完成归档。
 - 后续阶段未建设时，不自动创建临时流程绕过项目规范。
 

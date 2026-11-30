@@ -17,7 +17,7 @@ Product Definition 应形成可评审、可确认的产品定义：产品愿景�
 | Product Definition | `work/active/<工作项 ID>/product-definition.md`（按需） | 愿景/战略/定位、用户/价值、原则/范围、能力地图/功能架构、IA/旅程/运行机制、MVP/路线、指标/假设、评审与交接 |
 | 产品长期文档 | `docs/product/` 对应权威文档 | 已确认的产品定位、价值、边界、原则和顶层结构 |
 | 决策记录 | `docs/decisions/decision-log.md` 及 ADR（按需） | 已确认的产品方向/结构取舍 |
-| 待决/验证事项 | `docs/discovery/open-questions.md`、`docs/discovery/validation-plan.md` | 尚未解决的产品定义问题和验证计划 |
+| 待决/验证事项 | `docs/discovery/open-questions.md`、`docs/discovery/validation-plan.md` | 仅跨工作项长期未决的产品定义问题和验证计划；当前工作项问题留在工作项 |
 | 图表/原型 | `assets/diagrams/`、`assets/prototypes/`（按需） | 能力地图、功能架构、IA、旅程、流程图、概念原型 |
 | 工作项状态 | `work/active/<工作项 ID>/index.md`（如有工作项） | 阶段、产品定义状态、待确认和下一步 |
 
@@ -29,6 +29,7 @@ Product Definition 优先复用 Discovery 产物和现有 `docs/product/` 文档
 
 - Discovery Record、已确认项目认知、用户确认、方向决策、证据状态和未解决问题。
 - `docs/product/` 当前产品定位、价值、边界和产品原则。
+- `docs/design/` 现有交互/体验约定（如有），用于保持产品体验原则一致。
 - `docs/discovery/open-questions.md`、`validation-plan.md` 的待决/验证事项。
 - `docs/decisions/decision-log.md` 中与产品方向相关的决策。
 - 用户对目标用户、价值、范围、产品形态和演进策略的确认和约束。
@@ -120,7 +121,7 @@ Product Definition 优先复用 Discovery 产物和现有 `docs/product/` 文档
 - 已确认且长期有效的产品能力地图、功能架构和 IA 随 `docs/product/` 对应权威文档维护；探索性图表、候选结构和原型保留在工作项 `assets/`，不混为正式基线。
 - 如已创建工作项，更新 `index.md`：产品定义状态、待确认事项和下一步；未创建工作项时不强制更新。
 - 已确认产品认知更新到 `docs/product/` 对应权威文档；产品方向/结构取舍更新决策记录（如适用）。
-- 未解决问题进入 `docs/discovery/open-questions.md`，需要验证的假设进入 `validation-plan.md`（按现有文档职责）。
+- 仅跨工作项长期未决问题进入 `docs/discovery/open-questions.md`，跨工作项验证计划进入 `validation-plan.md`；当前产品定义特有的问题和假设留在工作项。
 - 不强制创建产品定义总结之外的大量文档；详细需求和设计留给后续阶段。
 
 ### 6.2 Project Context Updates
@@ -139,7 +140,7 @@ Product Definition 完成，意味着产品愿景/定位、用户/价值、原�
 - 用户未明确授权时，询问下一步；不自动创建需求、领域模型或架构设计。
 - 允许在产品结构/范围/关键取舍已获用户确认，剩余市场/价值假设被明确标为非阻塞、有 owner/验证方式/接受风险的情况下建立 Product Definition Baseline；基线不等于市场/价值已验证。
 - 产品定义未获确认、存在阻塞性假设/风险或关键输入不足时，标记 Draft/Blocked，列出补充研究/决策，不伪装为基线。
-- 后续阶段不硬编码为单一 Workflow：根据项目成熟度和 Scenario，将产品定义作为长期上下文交给 Domain Design、Architecture Design 或 Requirement Definition；具体阶段由用户和项目状态决定。
+- 后续阶段不硬编码为单一 Workflow：根据项目成熟度和 Scenario，将产品定义作为长期上下文交给 [Domain Design](../domain-design/WORKFLOW.md)、[Architecture Design](../architecture-design/WORKFLOW.md) 或 [Requirement Definition](../requirement/WORKFLOW.md)；具体阶段由用户和项目状态决定。
 - 后续阶段未建设或未授权时，不自动创建临时流程绕过项目规范。
 
 Product Definition 不等于详细需求、领域模型或软件架构；所有结论以用户确认和证据状态为准。

@@ -14,7 +14,7 @@
 | Template | 定义产物应满足的结构契约，由 Workflow 或 Skill 引用 | [Template 说明](templates/README.md) |
 | Tool | 完成读取、编辑、分析或验证等具体动作的工具 | 由执行环境提供；使用前核对实际可用性 |
 
-Workflow 描述**何时、按什么顺序、以什么条件完成**；Scenario 描述**针对什么工作场景、组合哪些 Workflow、从哪里开始/跳过/回退**；Skill 描述可复用的**具体做法**；Template 约束**产物结构**；Tool 执行具体操作。项目阶段规则归 Workflow，跨项目可复用的方法优先使用现有通用 Skill。只有实际任务反复需要且通用能力不足时，才建立项目专属 Skill。Workflow 引用所需 Skill、Template 和 Tool，不复制其完整内容。
+Workflow 描述**何时、按什么顺序、以什么条件完成**；Scenario 描述**针对什么工作场景、组合哪些 Workflow、从哪里开始/跳过/回退**；Skill 描述可复用的**具体做法**；Template 约束**产物结构**；Tool 执行具体操作。项目阶段规则归 Workflow，跨项目可复用的方法优先使用现有通用 Skill。只有实际任务反复需要且通用能力不足时，才建立项目专属 Workflow、Template 或 Skill。Workflow 引用所需 Skill、Template 和 Tool，不复制其完整内容。
 
 Scenario 不重复 Workflow 的专业步骤、质量门禁和 Skill 细节；其索引与文件见 [scenarios/index.md](scenarios/index.md)。
 

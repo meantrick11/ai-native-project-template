@@ -5,6 +5,8 @@
 > 有效实施依据/SPEC：
 > 执行者：按需
 > 最后更新：
+>
+> 由 [Implementation Planning Workflow](../workflows/implementation-plan/WORKFLOW.md) 创建契约，执行记录由 [Implementation Workflow](../workflows/implementation/WORKFLOW.md) 维护；实际文件写入 `work/active/<工作项 ID>/tasks/<task-id>.md`，按需创建；不要直接编辑模板。
 
 > 职责：Plan 维护全局调度与依赖；本文件维护任务契约、执行状态和实际执行记录；`index.md` 维护工作项整体状态。不要复制上游文档已经定义的内容，使用引用。任务状态以本文件头部为准。
 
