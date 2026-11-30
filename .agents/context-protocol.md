@@ -28,10 +28,12 @@ Routing 负责选择 Direct/Workflow/Scenario/Resume；Scenario 负责阶段组�
 规则：
 
 - 启动后先由 Routing 选择路径；路由阶段只加载判断路径所需信息。
-- 路径确定后，按选定 Scenario/Workflow 的 Required Context 加载执行上下文。
+- 路径确定后，按选定 Scenario/Workflow 的 Required Context 确认并补充执行上下文。
 - 不要求每次启动读取全部项目文件，也不要求所有阶段使用同一批上下文。
 - 新加载的上下文应能解释其与目标、约束、依赖或验证的关系。
 - 不同文档可按其模板裁剪，不要求统一章节或同等篇幅。
+
+Required Context 定义当前阶段所需的信息，而不是必须重复执行的文件读取。优先复用当前会话中已掌握、充分且仍有效的上下文；阶段切换、已获得的上游结论以及已确认且仍有效的用户授权、设计决策和门禁结论不构成重新加载或重新确认的理由。仅当缺少必要信息、权威文件/基线/实际工程状态变化、无法确认已有信息有效或完整、上下文压缩丢失细节、新会话或新 Agent 恢复，或独立审查/验证需核对实际权威产物时，才局部补充或重新读取受影响部分；不反复完整读取未发生变化的 Requirement、SPEC、Standards、Skills 等内容。
 
 ## 3. Authority, State & Open Questions
 
