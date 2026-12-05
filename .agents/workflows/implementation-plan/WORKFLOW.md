@@ -1,6 +1,6 @@
-# Implementation Planning Workflow V0.1
+# Implementation Planning Workflow
 
-> 状态：V0.1 冻结版（2026-11-29；2026-11-30 Scenario 兼容修订），待真实实施验证。将已确认的有效实施依据和必要的 SPEC/设计结论转化为可执行、可协调、可验证的 plan 与 task contract；不在本阶段编写完整业务代码。
+> 将已确认的有效实施依据和必要的 SPEC/设计结论转化为可执行、可协调、可验证的 plan 与 task contract；不编写完整业务代码。
 
 ## 1. Purpose & Deliverables
 
@@ -131,7 +131,7 @@
 
 - 常规计划由 Agent 自主评审并记录结论即可作为计划基线，不强制用户逐项确认；重大实施策略、高风险迁移、范围变化或技术契约变化需用户确认。
 - 默认在规划完成后停止，汇报 plan/tasks 路径、任务/批次摘要、首批可执行任务、阻塞项、风险和未决事项。
-- 用户未明确授权后续阶段时，询问下一步安排；说明 [Implementation Workflow V0.1](../implementation/WORKFLOW.md) 的执行入口和当前状态，不能假装已进入实施。
-- 用户要求进入 Implementation 时，按 [Implementation Workflow V0.1](../implementation/WORKFLOW.md) 的进入条件执行；不自动创建临时流程绕过项目规范。
+- 用户未明确授权后续阶段时，询问下一步安排；说明 [Implementation Workflow](../implementation/WORKFLOW.md) 的执行入口和当前状态，不能假装已进入实施。
+- 用户要求进入 Implementation 时，按 [Implementation Workflow](../implementation/WORKFLOW.md) 的进入条件执行；不自动创建临时流程绕过项目规范。
 
 计划基线确认不等于编码授权或实施排期授权。

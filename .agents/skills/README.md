@@ -29,7 +29,7 @@ Skill 是项目内的专业能力资源，提供方法、判断依据或专业�
 | [define-opportunity-tree](define-opportunity-tree/SKILL.md) | 结果→机会→候选方案树 | 需要从目标结果发现机会、避免 solution-first 时 |
 | [discover-competitive-analysis](discover-competitive-analysis/SKILL.md) | 3-5 个竞品能力/定价/定位、2x2 图和差异化建议 | 需要竞品/市场定位研究时；来源必须可追溯 |
 
-Discovery 还复用已有 `brainstorming`、`writing-prds`、`grilling`、`prototype`、图表和 `technical-writing`。Dean Peters Product-Manager-Skills 因 CC BY-NC-SA 4.0 未复制；BMAD 的分析/头脑风暴/深度研究依赖 runtime，未安装，仅作方法参考。
+Discovery 还复用已有 `brainstorming`、`writing-prds`、`grilling`、`prototype`、图表和 `technical-writing`。
 
 ## Product Definition 能力
 
@@ -42,7 +42,7 @@ Discovery 还复用已有 `brainstorming`、`writing-prds`、`grilling`、`proto
 | [north-star-metrics](north-star-metrics/SKILL.md) | 北极星指标、输入指标、质量护栏 | 需要产品级成功指标时 |
 | [discover-journey-map](discover-journey-map/SKILL.md) | 用户旅程阶段、触点、情绪、痛点和关键时刻 | 需要核心用户旅程/体验地图时；无研究信号不得编造 |
 
-Product Definition 还复用 `writing-prds`、`define-problem-statement`、`define-jtbd-canvas`、`define-opportunity-tree`、`discover-competitive-analysis`、`brainstorming`、`grilling`、`prototype`、`interactive-graph-visualization`、`flow-diagram` 和 `technical-writing`。产品能力地图、功能架构和信息架构没有找到足够成熟的独立 Skill，使用原生产品设计加图表表达，不批量编写低质量 Skill。
+Product Definition 还复用 `writing-prds`、`define-problem-statement`、`define-jtbd-canvas`、`define-opportunity-tree`、`discover-competitive-analysis`、`brainstorming`、`grilling`、`prototype`、`interactive-graph-visualization`、`flow-diagram` 和 `technical-writing`。产品能力地图、功能架构和信息架构使用原生产品设计加图表表达。
 
 ## Domain Design 能力
 
@@ -59,7 +59,7 @@ Product Definition 还复用 `writing-prds`、`define-problem-statement`、`defi
 | [ontology](ontology/SKILL.md) | Stanford 7-step ontology、概念层级、属性、约束 | 需要系统化概念/分类建模时；TypeScript 映射不用于技术设计 |
 | [architecture-patterns](architecture-patterns/SKILL.md) | DDD/分层/边界模式参考 | 需要模式参考时；不把模式当作既定技术架构 |
 
-Domain Design 还复用 `brainstorming`、`grilling`、`interactive-graph-visualization`、`flow-diagram`、`plantuml-skill`、`technical-writing` 和 ADR。战术 DDD 的 aggregate/value object/repository/domain service 等未默认安装；如业务语义需要再按后续技术设计评估，避免提前固化代码结构。
+Domain Design 还复用 `brainstorming`、`grilling`、`interactive-graph-visualization`、`flow-diagram`、`plantuml-skill`、`technical-writing` 和 ADR。战术 DDD 的 aggregate/value object/repository/domain service 等按需在技术设计阶段评估，避免提前固化代码结构。
 
 知识型建模覆盖检查：`ontology` 提供 competency questions、类/层级、类型/实例、属性、约束、逆/传递关系等主方法；`domain-modeling` 提供术语挑战和决策纪律；DDD Skills 覆盖行为/边界。多重归属、对称关系、定义域/值域、时间有效性和关系约束由 [Domain Design Workflow](../workflows/domain-design/WORKFLOW.md) 的检查表补充，未发现需要新增的成熟独立 Skill；不安装低采用率或重复能力的 Skill。完整 Ontology/OWL/推理引擎不是项目默认要求。
 
@@ -93,7 +93,7 @@ Domain Design 还复用 `brainstorming`、`grilling`、`interactive-graph-visual
 | Testing Architecture | test-driven-development 测试金字塔、e2e-testing-patterns、webapp-testing | 覆盖测试分层/策略；具体测试留给后续阶段 |
 | Architecture Fitness Functions | 原生约束设计；实施阶段用 CI/静态分析/架构测试实现 | 架构阶段定义约束和验证信号，不执行自动化 |
 
-质量属性场景、ATAM 风格走查、架构权衡和视图选择由 [Architecture Design Workflow](../workflows/architecture-design/WORKFLOW.md) 原生执行；当前未发现需要安装的成熟独立架构设计过程 Skill。C4 由 `plantuml-skill` 覆盖；`softaworks/agent-toolkit` 的 `c4-architecture`（MIT，2.7k stars）经评估主要提供 Mermaid C4 语法，与现有图表能力重复，未安装。外部架构 Trade-off/Fitness Function/工程基础专用 Skill 候选采用度、许可或适用性不足，未引入；不提前安装特定技术栈 Skills。
+质量属性场景、ATAM 风格走查、架构权衡和视图选择由 [Architecture Design Workflow](../workflows/architecture-design/WORKFLOW.md) 原生执行；C4 由 `plantuml-skill` 覆盖。外部架构 Trade-off/Fitness Function/工程基础专用 Skill 只有在项目明确需要时再评估。
 
 ## Technical Design 能力
 
@@ -117,7 +117,7 @@ Domain Design 还复用 `brainstorming`、`grilling`、`interactive-graph-visual
 |---|---|---|
 | [planning-and-task-breakdown](planning-and-task-breakdown/SKILL.md) | 任务拆解、依赖图、垂直切片、并行机会、检查点、任务结构 | 从 SPEC/工程变更拆任务时；默认 `tasks/plan.md`/`tasks/todo.md` 路径由项目 `plan.md`/`tasks/<task-id>.md` 覆盖；文件数/任务数只作参考，不作为硬指标 |
 
-计划编写还参考 Superpowers `writing-plans`、Spec Kit `tasks`、Codex ExecPlans、Compound Engineering `ce-plan` 的方法；这些未作为项目 Skill 安装，原因见 [来源索引](SOURCES.md)。
+计划编写还参考 Superpowers `writing-plans`、Spec Kit `tasks`、Codex ExecPlans、Compound Engineering `ce-plan` 的方法。
 
 ## Implementation 执行与测试能力
 
@@ -129,7 +129,7 @@ Domain Design 还复用 `brainstorming`、`grilling`、`interactive-graph-visual
 | [verification-before-completion](verification-before-completion/SKILL.md) | 完成前新鲜验证、命令输出核对、证据优先 | 声明任务/Feature 完成、修复或通过前；不能以旧结果或推测代替验证 |
 | [code-review-and-quality](code-review-and-quality/SKILL.md) | 正确性/可读性/架构/安全/性能五轴审查、自审与独立审查、变更与依赖审查 | 任务完成、合并前、复杂或高风险变更；独立审查可由其他 Agent/人类执行，无法独立审查时说明 |
 
-测试和审查 Skill 只提供方法，不规定技术栈；具体测试框架、命令、目录和工程规范从项目上下文加载。TDD Skill 的浏览器 DevTools 部分依赖 `browser-testing-with-devtools`（未安装），浏览器验证使用已引入的 `webapp-testing`。
+测试和审查 Skill 只提供方法，不规定技术栈；具体测试框架、命令、目录和工程规范从项目上下文加载。浏览器验证使用 `webapp-testing`。
 
 ## Verification 专业测试能力
 
@@ -154,16 +154,16 @@ Test Design 由 `test-driven-development` 的测试金字塔/测试模式和 `e2
 | [changelog-automation](changelog-automation/SKILL.md) | Keep a Changelog、发布说明、版本记录 | 开源发布、包/SDK/库发布、服务版本说明 |
 | [database-migration](database-migration/SKILL.md) | Schema/数据迁移、零停机、回滚 | 发布涉及数据库变更时；ORM/数据库工具由项目提供 |
 
-Consolidation 优先复用 `technical-writing`、`architecture-decision-records`、`change-impact`、`domain-modeling`、`codebase-onboarding` 和项目上下文协议；研究过 Compound Engineering `ce-compound`，但其 `solutions/` 学习库和自动写入边界与本项目“更新已有权威文档、不新建知识库”冲突，未安装。
+Consolidation 优先复用 `technical-writing`、`architecture-decision-records`、`change-impact`、`domain-modeling`、`codebase-onboarding` 和项目上下文协议。
 
 ## 使用原则
 
 - **原生优先**：能高质量完成的分析、写作、Mermaid 图，不强行调用 Skill。
 - **不要求全用**：按当前缺口选择能力；不要求每种图都生成。
 - **项目模板优先**：Skill 内部模板是工作资源，最终文档遵循对应阶段的[项目模板](../templates/README.md)。
-- **限制已知冲突**：`brainstorming`、`grilling`、`domain-modeling`、`prototype` 的默认流程不完全适配本阶段，使用条件和限制见 [来源索引](SOURCES.md)。
-- **本地 Visualization 资产**：`interactive-graph-visualization`、`review-mermaid-relations`、`review-sequence-diagram` 来自用户本地 Engineering-playbook，目录内没有 LICENSE；按用户授权在项目内使用，不应当作可再分发的第三方 Skill。
-- **保留来源**：上游仓库、commit、许可、依赖、未引入原因和未解决能力缺口统一记录在 [SOURCES.md](SOURCES.md)。
+- **限制已知冲突**：`brainstorming`、`grilling`、`domain-modeling`、`prototype` 的默认流程不完全适配当前执行规则，使用条件和限制见 [来源索引](SOURCES.md)。
+- **本地 Visualization 资产**：`interactive-graph-visualization`、`review-mermaid-relations`、`review-sequence-diagram` 为项目自有资产，随目录保留 MIT LICENSE；不应当作第三方 Skill 再分发。
+- **保留来源**：上游仓库、commit、许可、依赖和能力边界统一记录在 [SOURCES.md](SOURCES.md)。
 
 ## 维护
 

@@ -1,15 +1,15 @@
 # Agent Bootstrap Protocol
 
-> 本仓库提供通用项目上下文与 Agent 执行体系，当前未包含具体项目的产品、领域、架构或业务内容。本文件是 Agent 的统一启动入口和核心行为原则，不是项目规则全集；具体路径、场景、专业步骤、质量门禁和上下文规则由对应权威文档负责。
+> 本仓库提供通用项目上下文与 Agent 执行体系；项目产品、领域、架构和业务内容以实际 `docs/`、`work/`、代码和运行环境为准。本文件是 Agent 的统一启动入口和核心行为原则，不是项目规则全集；具体路径、场景、专业步骤、质量门禁和上下文规则由对应权威文档负责。
 
 ## 1. Project Entry
 
 | 入口 | 职责 |
 |---|---|
-| [README.md](README.md) | 面向人的项目与体系介绍 |
+| [README.md](README.md) | 面向人的项目说明与入口 |
 | [AGENTS.md](AGENTS.md) | Agent 启动入口、核心行为原则和导航 |
 | [.agents/](.agents/README.md) | 执行体系地图：Routing、Scenario、Workflow、Context Protocol、Skill、Template |
-| [docs/](docs/README.md) | 长期项目认知、规则、架构、标准和决策；当前待项目填写 |
+| [docs/](docs/README.md) | 长期项目认知、规则、架构、标准和决策 |
 | [work/](work/README.md) | 当前工作项目标、契约、计划、任务、状态和证据 |
 | 代码 / 配置 / 测试 / 运行环境 | 实际实现和运行行为 |
 

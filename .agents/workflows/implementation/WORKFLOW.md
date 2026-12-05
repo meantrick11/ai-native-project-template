@@ -1,6 +1,6 @@
-# Implementation Workflow V0.1
+# Implementation Workflow
 
-> 状态：V0.1 可执行（已补充任务级开发与测试闭环；已做 Scenario 入口兼容修订），待真实验证。执行已确认的 plan 与 Task Contract，完成代码、测试和配置变更，进行任务级与集成验证，维护执行记录；不重新定义需求或技术设计。
+> 执行已确认的 plan 与 Task Contract，完成代码、测试和配置变更，进行任务级与集成验证，维护执行记录；不重新定义需求或技术设计。
 
 ## 1. Purpose & Deliverables
 
@@ -150,7 +150,7 @@
 
 - 默认在任务/批次完成后停止，汇报实际修改、测试命令与结果、测试缺口、未完成/阻塞任务、证据位置和下一步。
 - 任务级测试缺口未解决、审查问题未处理或验收标准未满足时，不得把任务标记 DONE，也不得进入 Verification。
-- 用户未明确授权后续阶段时，询问下一步安排；说明 [Verification Workflow V0.1](../verification/WORKFLOW.md) 的入口和当前状态，不能假装已完成 Feature 验证或交付。
+- 用户未明确授权后续阶段时，询问下一步安排；说明 [Verification Workflow](../verification/WORKFLOW.md) 的入口和当前状态，不能假装已完成 Feature 验证或交付。
 - 用户授权进入 Verification 时，复用已掌握的 plan、Task 记录、SPEC、结构化契约、任务级测试证据和工程证据，按需核对最新状态，不重复生成已有内容。
 - 后续阶段未建设时，不自动创建临时流程绕过项目规范；只能停留在本阶段，或按用户明确指示做有限推进，并如实说明未执行正式阶段。
 

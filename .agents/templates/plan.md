@@ -217,4 +217,4 @@ flowchart TD
 - 工作项状态：`index.md`
 - 工程规范：`AGENTS.md` 及相关文档
 
-**下一阶段：** [Implementation Workflow V0.1](../workflows/implementation/WORKFLOW.md)。计划基线不等于编码授权；进入 Implementation 前需满足其进入条件并取得相应授权。
+**下一阶段：** [Implementation Workflow](../workflows/implementation/WORKFLOW.md)。计划基线不等于编码授权；进入 Implementation 前需满足其进入条件并取得相应授权。

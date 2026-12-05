@@ -1,6 +1,6 @@
 # Project Engineering Standards
 
-> 状态：V0.1 冻结版（2026-11-30；2026-12-05 增加可选分支规范登记），项目可适配。这里记录项目当前采用的工程约定和质量要求；Workflow 决定何时执行，Skill 提供专业方法，Tool 负责按需自动验证。
+> 这里记录项目当前采用的工程约定和质量要求；Workflow 决定何时执行，Skill 提供专业方法，Tool 负责按需自动验证。
 
 ## 规范索引
 
@@ -25,7 +25,7 @@
 - Workflow 的 Required Context 加载本 README 及其索引的适用规范。
 - Workflow 的 Quality Gate 检查适用规范符合性；不把规范正文复制到每个 Workflow。
 - Skill 提供代码审查、测试、安全、调试、发布等专业方法；规范只定义项目要求。
-- Tool 由项目按需选择，例如 commitlint、Lint、测试、SAST、CI；本模板不默认安装或配置。
+- Tool 由项目按需选择，例如 commitlint、Lint、测试、SAST、CI；默认不安装或配置。
 
 ## 变更与适配
 

@@ -1,6 +1,6 @@
 # Git Standards
 
-> 状态：V0.1 冻结版（2026-11-30；2026-12-05 增加可选分支规范引用），项目可适配。采用 Conventional Commits 1.0.0 的格式和语义；默认按 GitHub Flow 简化协作，需要版本化发布或多环境测试部署时启用[分支管理规范](git-branches.md)。具体分支保护、审查要求、合并策略和发布频率由项目决定。
+> 采用 Conventional Commits 1.0.0 的格式和语义；默认按 GitHub Flow 简化协作，需要版本化发布或多环境测试部署时启用[分支管理规范](git-branches.md)。具体分支保护、审查要求、合并策略和发布频率由项目决定。
 
 ## 1. 适用范围与项目适配
 
@@ -111,7 +111,7 @@
 
 ## 10. 自动化（按需）
 
-- commitlint、Git hooks、CI 检查属于按需工具，本模板不默认安装或配置。
+- commitlint、Git hooks、CI 检查属于按需工具，默认不安装或配置。
 - 使用 commitlint 时，推荐 `@commitlint/config-conventional`；其类型、长度等规则由项目调整。
 - 工具失败不应被绕过；如无法执行，说明原因和替代验证。
 - 工具配置和依赖应纳入版本控制；工具本身不改变本标准的要求。

@@ -18,8 +18,6 @@ Template 是项目级产出契约，规定最终文档的章节、模块组织�
 | [Verification 模板](verification.md) | 综合验证记录：目标/范围、进入条件、测试设计、独立审查、跨模块集成、E2E 验收、NFR/回归、证据有效性、缺陷与结论；适用于 Feature/工程初始化/修复/重构/架构变更等 | `work/active/<工作项 ID>/verification.md` |
 | [Delivery 模板](delivery.md) | 交付记录：交付模式、验证基线/产物追溯、准备与执行计划、实际执行、发布后验证、回滚、业务验收与知识回流 | `work/active/<工作项 ID>/delivery.md` |
 
-> 2026-11-30 Scenario 兼容修订：SPEC、Design Review、Plan、Task、Verification、Delivery 模板的字段从 Requirement/Feature 中心泛化为“有效实施依据/工作项/交付物”；未新增模板，未改变模板数量和整体章节结构。
-
 ## Discovery 模板原则
 
 - **探索记录不是市场研究报告**：模板按需裁剪，不强制每次填满用户/市场/竞品章节，不以篇幅作为质量指标。
@@ -28,8 +26,6 @@ Template 是项目级产出契约，规定最终文档的章节、模块组织�
 - **机会先于方案**：优先记录问题/用户/机会，再记录候选方向和取舍，避免直接跳到产品功能。
 - **认知归并分层**：已确认且长期有效的认知进入 `docs/product/`、`docs/discovery/` 或 `docs/decisions/`；暂定/探索材料留在工作项。
 - **按需创建**：Discovery 可以发生在正式工作项之前；只有产生持续维护材料时才创建工作项和 `discovery.md`。
-
-Discovery 模板随 Discovery V0.1 冻结；修改需说明原因并重新验证与 Workflow 的一致性。
 
 ## Product Definition 模板原则
 
@@ -41,8 +37,6 @@ Discovery 模板随 Discovery V0.1 冻结；修改需说明原因并重新验证
 - **MVP/演进有依据**：MVP 范围、最小价值闭环、能力优先级和路线图有证据/约束依据；不把路线图写成承诺。
 - **产品定义基线需用户确认**：未确认或关键输入不足时保持 Draft/Blocked，不伪装为基线。
 - **长期认知归并**：已确认产品认知更新到 `docs/product/` 和决策记录；过程材料、图表和原型留在工作项。
-
-Product Definition 模板随 Product Definition V0.1 冻结；修改需说明原因并重新验证与 Workflow 的一致性。
 
 ## Domain Design 模板原则
 
@@ -56,8 +50,6 @@ Product Definition 模板随 Product Definition V0.1 冻结；修改需说明原
 - **下游约束明确**：已确认模型是 Requirement、Architecture、Technical Design、Implementation、Verification 的语义依据；核心语义变化必须回到 Domain Design，不允许下游静默修改。
 - **图表归属**：已确认核心领域图表随 `docs/domain/` 权威文档维护；探索性图表、候选模型留在工作项。
 - **基线有边界**：存在未解决关键语义冲突、阻塞性规则/边界问题或未确认核心模型时，不得标记 Domain Design Baseline。
-
-Domain Design 模板随 Domain Design V0.1 冻结；修改需说明原因并重新验证与 Workflow 的一致性。
 
 ## Architecture Design 模板原则
 
@@ -75,8 +67,6 @@ Domain Design 模板随 Domain Design V0.1 冻结；修改需说明原因并重�
 - **工程初始化交接**：架构基线不等于工程已初始化；Greenfield 基线作为 Engineering Initialization Scenario 输入，通过现有 Implementation Planning / Implementation / Verification / Consolidation 组合推进，不新增独立 Workflow。
 - **知识归并单一来源**：系统架构更新 `docs/architecture/`，工程标准更新 `docs/standards/`，模块约定更新 `docs/modules/`，重大决策更新 `docs/decisions/`；不创建第二套架构知识库。
 - **下游约束明确**：已确认架构约束 Requirement、Technical Design、Implementation 和 Verification；架构约束不合理或无法实施时返回 Architecture Design 修订，核心领域语义变化返回 Domain Design。
-
-Architecture Design 模板随 Architecture Design V0.1 冻结；修改需说明原因并重新验证与 Workflow 的一致性。
 
 ## Technical Design 模板原则
 
@@ -100,8 +90,6 @@ Architecture Design 模板随 Architecture Design V0.1 冻结；修改需说明�
 - **验证分层**：任务自测、批次/Feature 集成、回归及必要 NFR 验证都要有安排。
 - **持续演进**：计划支持进度、发现、偏差和变更；L3 技术设计变化先返回 Technical Design 更新 SPEC，再同步 plan/tasks。Task Contract 在实施阶段直接承载执行记录，不强制另建任务报告；较大证据放 `evidence/` 并引用。
 
-Plan 与 Task 模板随 Implementation Planning V0.1 冻结；Task 模板在 Implementation 测试闭环补充了测试基线、测试场景/用例、审查结论和测试缺口字段，属向后兼容调整并已与 Workflow 重新对齐。2026-11-30 对 Plan/Task 字段做 Scenario 兼容泛化；修改模板需说明原因并重新验证。
-
 ## Implementation 与 Verification 模板原则
 
 - **任务级测试闭环写入 Task**：Task Execution Record 记录测试场景/用例、测试代码、验证命令与结果、调试/根因、自审/独立审查、测试缺口和残余风险；不另建任务测试报告，较大证据放 `evidence/`。
@@ -112,8 +100,6 @@ Plan 与 Task 模板随 Implementation Planning V0.1 冻结；Task 模板在 Imp
 - **技术验收与业务验收分开**：Agent 给出技术结论；需要用户/业务方确认的验收单独记录；不适用时标记 Not Required；技术 Pass 不代表业务验收或发布。
 - **验证结论有边界**：Pass / Pass with Conditions / Fail / Blocked 必须有证据；关键验收失败/未验证或阻塞缺陷未解决时不得条件通过。
 - **验证通过不等于发布**：Verification 只判断交付质量，不替代发布、部署、用户验收或运营准备。
-
-Verification 模板随 Verification V0.1 冻结；2026-11-30 已做 Scenario 验收依据兼容泛化，修改需说明原因并重新验证与 Workflow 的一致性。
 
 ## Delivery 模板原则
 
@@ -127,7 +113,7 @@ Verification 模板随 Verification V0.1 冻结；2026-11-30 已做 Scenario 验
 
 ## Consolidation 说明
 
-Consolidation 不新增模板。长期知识优先更新 `docs/` 已有权威文档、决策记录和 `index.md`；不强制创建 `consolidation.md`/`retrospective.md`，不为每次研发建立新的知识库或经验库。Consolidation 说明随 Consolidation V0.1 冻结。
+Consolidation 不新增模板。长期知识优先更新 `docs/` 已有权威文档、决策记录和 `index.md`；不强制创建 `consolidation.md`/`retrospective.md`，不为每次研发建立新的知识库或经验库。
 
 ## 结构原则
 
@@ -152,6 +138,7 @@ Consolidation 不新增模板。长期知识优先更新 `docs/` 已有权威文
 - 未确认内容标“建议/假设/待确认”；不把推测写成已确认事实。
 - 图表优先 Mermaid 内嵌；外部图片放工作项 `assets/`，不另建全局图表库。
 - 变更时更新受影响的章节、流程、字段、规则、验收和变更日志；不静默覆盖历史。
+- 修改模板需同步对应 Workflow 并重新验证。
 
 长期项目规则进入 [`docs/`](../../docs/README.md)；执行方法由 [`.agents/`](../README.md) 维护。
 

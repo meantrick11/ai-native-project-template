@@ -1,6 +1,6 @@
 # Workflow 组织与编排规范
 
-Workflow 是项目运行的阶段主线。根目录 [AGENTS.md](../../AGENTS.md) 负责入口路由，[状态索引](index.md)标明各 Workflow 的可用性与状态，本文件只说明组织约定，不重复状态清单。
+Workflow 是项目运行的阶段主线。根目录 [AGENTS.md](../../AGENTS.md) 负责入口路由，[Workflow 索引](index.md)列出可用 Workflow，本文件只说明组织约定，不重复清单。
 
 Scenario 组合多个 Workflow，见 [场景索引](../scenarios/index.md)；本文件不规定固定串行顺序。
 

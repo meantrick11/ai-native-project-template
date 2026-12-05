@@ -1,6 +1,6 @@
-# Requirement Definition Workflow V0.4
+# Requirement Definition Workflow
 
-> 状态：可执行，待真实需求验证。本版精简为交付物、上下文、工作环节、资源、质量门禁和交接；专业方法由项目 Skill、Template 和参考资源承担。
+> 与用户讨论、业务分析、功能架构、详细需求设计和评审确认；专业方法由项目 Skill、Template 和参考资源承担。
 
 ## 1. Purpose & Deliverables
 
@@ -137,4 +137,4 @@ Agent 根据实际问题选择能力，不强制调用全部 Skills。涉及图�
 
 需求基线确认不等于技术设计或编码授权。
 
-进入 Technical Design 时，复用已确认的需求文档、相关图表、约束、验收标准及未决事项，按需核对，不重复生成已有内容。按 [Technical Design V0.1](../technical-design/WORKFLOW.md) 执行；其设计基线确认后，可继续进入 [Implementation Planning V0.1](../implementation-plan/WORKFLOW.md)。未建设的后续阶段不得声称已经执行。
+进入 Technical Design 时，复用已确认的需求文档、相关图表、约束、验收标准及未决事项，按需核对，不重复生成已有内容。按 [Technical Design](../technical-design/WORKFLOW.md) 执行；其设计基线确认后，可继续进入 [Implementation Planning](../implementation-plan/WORKFLOW.md)。未建设的后续阶段不得声称已经执行。

@@ -1,6 +1,6 @@
-# Discovery Workflow V0.1
+# Discovery Workflow
 
-> 状态：V0.1 冻结版（2026-11-30），待真实探索验证。Discovery 是 Human-Agent 协作探索与认知形成过程，将模糊想法、问题、机会或初步产品构想转化为有依据的项目认知，为 Product Definition 提供输入；不提前建立正式产品、领域或架构设计基线。
+> Discovery 是 Human-Agent 协作探索与认知形成过程，将模糊想法、问题、机会或初步产品构想转化为有依据的项目认知，为 Product Definition 提供输入；不提前建立正式产品、领域或架构设计基线。
 
 ## 1. Purpose & Deliverables
 
@@ -148,7 +148,7 @@ Discovery 可以发生在正式工作项之前；只有在产生需要持续维�
 Discovery 完成，意味着问题、用户/机会、证据和认知缺口足以支持下一步判断；不代表产品定义、领域模型或技术方案已经确定。
 
 - 默认在本次探索完成后停止，汇报已确认认知、关键假设、来源、未解决问题和建议下一步。
-- 用户未明确授权时，询问是否进入 [Product Definition V0.1](../product-definition/WORKFLOW.md)；进入前需满足其证据/确认条件，不能假装已进入或已完成产品定义。
+- 用户未明确授权时，询问是否进入 [Product Definition](../product-definition/WORKFLOW.md)；进入前需满足其证据/确认条件，不能假装已进入或已完成产品定义。
 - 如用户明确跳过 Product Definition 进入 [Requirement Definition](../requirement/WORKFLOW.md)，需说明产品定义阶段未执行，并确认目标用户、问题/机会、价值和证据基础足够。
 - 若认知基础不足，列出需要补充的研究、访谈、实验或证据，不强行进入下一阶段。
 - 已确认项目认知需用户确认；Agent 推断、模拟材料和待验证假设不得写成项目事实。

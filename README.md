@@ -153,26 +153,199 @@ flowchart LR
 
 ## Getting Started
 
-1. **以本模板创建项目仓库**，保留 `AGENTS.md`、`.agents/`、`docs/`、`work/` 和目录结构。
-2. **不要预先填满 `docs/`。** 只在实际工作产生已确认、长期有效的认知时创建权威文档，并在 [docs/README.md](docs/README.md) 登记入口。
-3. **直接描述目标。** 不需要先指定 Workflow；Agent 会按 [Routing](.agents/routing.md) 判断路径。例如：
-   - “解释一下 RAG 和向量数据库的关系” → Direct。
-   - “我有个模糊的产品想法，想看看值不值得做” → Discovery。
-   - “从零设计这个项目的产品和技术架构” → project-bootstrap Scenario。
-   - “实现这个完整 Feature” → feature-development Scenario。
-   - “继续上次那个 Feature” → Resume。
-4. **需要持久工作时创建工作项**，在 `work/active/<工作项 ID>/` 保存产物、状态和证据；`index.md` 是工作项整体状态的唯一入口。
-5. **按阶段质量门禁推进。** 需要用户确认的基线、重大取舍、生产发布、数据迁移和权限变更仍需明确授权。
-6. **阶段完成后回流长期知识。** 已确认的认知更新到 `docs/`；正式关闭前由 Consolidation 校准、处理遗留并归档。
+本模板提供可继承的研发体系。按项目现状选择获取方式和适配路径；适配只负责接入，不替代后续产品、领域、架构或工程工作。
 
-## Project Adaptation
+### 1. 获取模板
 
-模板提供通用骨架，实际项目按自身情况适配：
+| 方式 | 适用 | 操作 |
+|---|---|---|
+| GitHub 模板仓库 | 新项目 | 在模板仓库点击 “Use this template” → “Create a new repository”；或使用 `gh repo create <project> --template <owner>/<template-repo> --private` |
+| 本地指定版本 | 需要固定模板版本 | 克隆模板并切换到目标 Tag/commit，再把需要的文件复制到项目目录；不要复制 `.git`，除非要保留模板历史 |
+| 接入已有 Git 仓库 | 已有项目 | 先建适配分支；从模板导出文件到临时目录；逐项复制/合并缺失内容，不覆盖已有文件；用 `git diff` 审核 |
+| 交给 Agent | 需要自动协助 | 使用下方[“交给 Agent 执行”](#9-交给-agent-执行)提示词；Agent 先判断全新项目还是已有项目 |
+
+本地获取示例（Linux/macOS/Git Bash）：
+
+```bash
+git clone <template-url> /tmp/ai-native-template
+cd /tmp/ai-native-template
+git checkout <tag-or-commit>
+```
+
+Windows PowerShell 对应命令：
+
+```powershell
+git clone <template-url> "$env:TEMP/ai-native-template"
+Set-Location "$env:TEMP/ai-native-template"
+git checkout <tag-or-commit>
+```
+
+注意：
+
+- 优先使用 Git Tag 作为模板版本；没有 Tag 时记录实际 commit。
+- 接入已有仓库时，不要直接覆盖已有文件；先建分支，保留未提交修改和未跟踪文件。
+- 不同操作系统的复制/删除命令不同；按项目实际环境执行。
+
+接入已有仓库的起步示例：
+
+```bash
+git clone <template-url> /tmp/ai-native-template
+cd <project-dir>
+git switch -c chore/template-adoption
+git status --short --branch
+# 只复制或合并缺失内容，不要覆盖已有文件
+git diff
+```
+
+### 2. 判断适配路径
+
+| 现状 | 路径 |
+|---|---|
+| 空仓库或只有零散材料 | 全新项目（Greenfield） |
+| 已有 README、docs、代码、规范或工作记录 | 已有项目（Brownfield） |
+
+项目可以处于中间状态，例如已有初步产品认知但尚无代码。不要仅凭单个文件是否存在机械判断；不确定时先问用户。
+
+### 3. 全新项目
+
+1. **新建项目 README，替换模板 README。** 结构由项目决定；没有特定要求时使用[项目 README 骨架](#项目-readme-骨架)。模板 README 可删除，Git 历史保留。
+2. **记录模板来源。** 在 `.agents/README.md` 增加一行：`执行层继承自 ai-native-project-template <tag-or-commit>；项目级增删改记录在 docs/decisions/ 或对应标准中（按需）。` 不要求写入公开 README，不编造版本。
+3. **初始化项目状态。** `docs/` 不预填；`work/` 保持无工作项；有初始材料时按实际放入对应位置，不编造产品、架构或实现事实。
+4. **继承规范层。** `AGENTS.md`、`.agents/`、`docs/standards/` 和 `work/` 管理规则默认继承；不因暂时未使用就裁剪 Skill、Workflow 或 Template。
+5. **处理项目资产。** License、Git 默认分支、远端和忽略规则按项目决定；保留第三方许可和版权声明。
+6. **验证。** 项目 README 不再是模板说明；docs/work 没有模板统计、示例或验证声明；相对链接有效。
+7. **交接。** 无产品/架构基线 → `project-bootstrap`；已有架构基线、缺工程基础 → `engineering-initialization`。已有产品/领域认知但无有效架构基线时，先补 Architecture Design，不能仅凭尚无代码直接进入 `engineering-initialization`。
+
+### 4. 已有项目
+
+1. **保留现有资产。** README、docs、代码、规范、工作记录、未提交修改和 Git 历史默认保留；适配只新增缺失的模板层。
+2. **盘点现状。** 确认现有入口、文档权威、工作记录、skills/standards、已有 `.agents/` 和技术栈。
+3. **确认接入范围。** 完整采用执行层，还是只补 `AGENTS.md`、`.agents`、`docs/standards`、`work` 约定；记录未采用项和原因。
+4. **合并而非替换。** `AGENTS.md`、`.agents/`、`docs/standards/`、`.gitignore` 冲突时合并；按实际规则处理冲突，不预设任何一方无条件优先。
+5. **登记文档入口。** 在 `docs/README.md` 用链接登记现有权威文档；不强制迁移目录，不建立第二套权威知识。
+6. **保留工作记录。** 已有 work/spec/plan 等记录原样保留；新工作再按模板 `work/` 约定进入。
+7. **不重跑有效工作。** 已有有效的产品定义、领域模型、架构设计或工程初始化直接复用；只补缺口。已有产品/领域认知不代表已有架构基线。
+8. **记录来源。** 在 `.agents/README.md` 记录模板来源、接入范围和未采用项。
+9. **验证。** `git diff` 只包含新增/合并；已有文件未被覆盖；无重复权威；链接有效；未跟踪文件和历史未被改写。
+10. **交接。** 按实际状态进入 `feature-development`、`maintenance` 或 `architecture-evolution`；不强制工程初始化。
+
+### 5. 文件级适配策略
+
+| 文件/目录 | 处理方式 |
+|---|---|
+| `AGENTS.md` | 继承；已有项目规则合并保留 |
+| `.agents/README.md` | 继承；记录模板来源和接入范围 |
+| `.agents/routing.md`、`context-protocol.md` | 继承；项目定制可合并 |
+| `.agents/scenarios/`、`workflows/` | 继承；不在初始化时裁剪或改写 |
+| `.agents/skills/` | 继承；已有 Skill 合并，保留许可和来源 |
+| `.agents/templates/` | 继承；项目专属模板按需新增 |
+| `docs/README.md` | 继承；已有权威文档用链接登记 |
+| `docs/standards/` | 继承；项目专属标准合并，冲突按实际规则处理 |
+| `docs/` 其他目录 | 全新项目保持空；已有项目保留/映射/链接，不覆盖 |
+| `work/` | 继承管理规则；已有工作记录保留，新工作按模板约定 |
+| `README.md` | 全新项目替换；已有项目保留并按需完善 |
+| `LICENSE`、`.gitignore`、Git | 项目决定；已有项目保留，覆盖/删除需授权 |
+
+### 6. 规范层继承与项目适配
+
+- `AGENTS.md`、`.agents/`、`docs/standards/` 和 `work/` 管理规则默认继承。
+- 不因暂时未使用某项能力就提前裁剪 Skill、Workflow 或 Template。
+- 允许基于真实需求、环境约束和实践证据做针对性适配；裁剪、替换或合并时检查受影响的引用、专业能力和执行契约。
+- 不要求新增适配差异台账，也不要求所有项目级调整建立 ADR。
+- 模板来源集中记录在 `.agents/README.md`；不重复维护来源，不编造版本，不要求维护无实际价值的适配日期或逐项差异记录。
+- 模板升级按需比较和合并，不承诺自动同步。
+
+### 7. 项目 README 初始化与维护
+
+模板 README 与项目 README 是两份不同文档：前者介绍模板，后者面向项目使用者。
+
+- 全新项目：新建项目 README，替换模板 README。
+- 已有项目：保留现有 README，只按实际需要完善。
+- 结构由项目类型、受众、成熟度和用户要求决定；不建立固定章节契约，不新增 README 模板文件。
+- 已有信息直接复用；仅在缺少高影响信息时询问用户，不强制填写初始化问卷。
+
+#### 项目 README 骨架
+
+以下只是可裁剪起点，不是固定契约：
+
+```markdown
+# <项目名>
+
+<一句话说明：为谁解决什么问题>
+
+## 当前状态
+<设计 / 实现 / 验证 / 发布；已验证/未验证>
+
+## 快速开始
+<安装、运行、使用或参与方式；没有可省略>
+
+## 项目文档
+- 知识地图：docs/README.md
+- 当前工作：work/README.md
+- Agent 入口：AGENTS.md
+
+## License
+<适用时填写>
+```
+
+#### 入口职责
+
+| 入口 | 职责 |
+|---|---|
+| 根 `README.md` | 面向人的项目介绍、使用说明和导航；可以是安装/运行/使用信息的权威来源 |
+| `AGENTS.md` | Agent 启动协议 |
+| `docs/README.md` | 长期项目知识地图 |
+| `work/README.md` | 工作区管理协议 |
+
+详细产品、领域、架构和模块认知按所属职责维护，不要求把 README 中所有内容机械迁移到 `docs/`。
+
+#### 维护时机
+
+当本轮工作影响根 README 所描述的项目定位、能力范围、使用方式、重要里程碑或导航入口时，在产生变化的 Workflow 中更新受影响内容；正式关闭前由 Consolidation 在现有文档校准中核对 README 与实际状态及相关权威知识的一致性。没有相关变化时，不要求重新读取或修改 README，也不要求重复检查全部链接。
+
+如果某条长期认知只存在于 README：先回流 `docs/`，再在 README 保留摘要和链接。README 不复制权威正文。
+
+### 8. 许可与资产安全
+
+- 项目可以选择自己的 License，但必须保留继承模板内容及第三方 Skill 要求的版权和许可声明。
+- 替换项目根 `LICENSE` 时，不得丢失已有许可义务。
+- 保护已有用户修改、未跟踪文件、工程资产和 Git 历史。
+- 覆盖、删除、迁移或其他具有重大影响的操作，按现有授权规则处理。
+
+### 9. 交给 Agent 执行
+
+```text
+使用本模板适配「<项目名>」：
+先判断全新项目还是已有项目；
+全新项目新建 README 替换模板说明；已有项目保留现有 README 和资产；
+在 .agents/README.md 记录模板来源和接入范围；
+不裁剪 Skill、不重跑已有有效的产品/架构/工程工作；
+验证无模板声明残留、无已有内容覆盖。
+```
+
+### 10. 适配后的日常使用
+
+适配完成后，正常描述目标即可，由 [Routing](.agents/routing.md) 选择路径：
+
+- 简单问答/分析 → Direct。
+- 单项专业工作 → 对应 Workflow。
+- 从模糊想法建立产品/领域/架构基线 → `project-bootstrap`。
+- 已有架构、建立工程基础 → `engineering-initialization`。
+- 完整 Feature → `feature-development`。
+- Bug Fix/Refactoring → `maintenance`。
+- 架构演进 → `architecture-evolution`。
+- 继续已有工作 → Resume。
+
+以上是可能路径，不是新的路由规则；适配完成不等于获得后续产品研发、工程实施或发布授权。
+
+需要持久工作时在 `work/active/<工作项 ID>/` 保存产物、状态和证据；`index.md` 是工作项整体状态的唯一入口。需要用户确认的基线、重大取舍、生产发布、数据迁移和权限变更仍需明确授权。已确认的长期认知按 [Context Protocol](.agents/context-protocol.md) 回流 `docs/`；正式关闭前由 Consolidation 校准。
+
+### 11. 持续适配（项目演进中）
 
 - **产品、领域、架构、模块、交互和决策**：写入 `docs/` 对应目录，并在 [docs/README.md](docs/README.md) 维护知识入口；不要创建第二套知识库。
 - **工程标准**：通用基线见 [docs/standards/README.md](docs/standards/README.md)。技术栈、API、数据库、前端、部署等项目专属规则确认后新增文件，并登记到标准索引。
 - **分支模型**：默认按简化协作；需要版本化发布、发布候选冻结或多环境测试部署时，启用 [Git 分支管理规范](docs/standards/git-branches.md)，并按项目实际补充默认分支、环境和远端协作条件。
-- **Workflow / Scenario / Template**：优先使用现有能力；只有实际工作反复需要且通用能力不足时，才做项目专属扩展。修改已冻结内容需说明原因并重新验证。
+- **Workflow / Scenario / Template**：优先使用现有能力；只有实际工作反复需要且通用能力不足时，才做项目专属扩展。修改现有 Workflow/Template 需说明原因并重新验证引用。
 - **Skill**：优先复用现有 Skill；新增时保留来源、commit、许可、依赖和使用限制，并登记到 [Skills 来源索引](.agents/skills/SOURCES.md)。
 - **技术栈与架构**：模板不预设。由项目通过 Architecture Design、Technical Design 和决策记录建立。
 - **示例和模拟材料**：不得写入 `docs/` 当作项目事实；需要时明确标注“示例/模拟/示意”，并留在工作项或说明文档中。
@@ -214,13 +387,15 @@ work/active/REQ-001-taskflow/
 
 ## Evolution
 
-- 模板以版本和冻结状态演进：Workflow、Scenario、Routing、Context Protocol 和 Standards 均标注当前状态；冻结表示结构已稳定，仍需真实工作验证。
-- 修改已冻结内容时，说明触发原因、影响范围和重新验证结果；不因为一次特殊任务就重写整个研发体系。
+- 模板以版本和 Git Tag 演进：整体版本、成熟度、能力统计和验证记录由本 README、Git History 和 Git Tag 管理；单个继承文件不承载模板建设状态。
+- 修改已有 Workflow、Scenario、Routing、Context Protocol 或 Standards 时，说明触发原因、影响范围和重新验证结果；不因为一次特殊任务就重写整个研发体系。
 - 项目专属能力优先扩展现有层：新标准加入 `docs/standards/` 索引，新模板加入 `.agents/templates/`，新 Skill 记录来源与许可，新 Workflow 只在通用能力不足时建立。
 - 真实项目中的反复问题、失败模式和有效做法，经验证后再回流模板；一次性建设限制不自动成为永久规则。
 - 模板本身不包含业务代码；实际项目的代码、测试、配置和运行环境独立演进。
 
 ## Current Status
+
+> 本节是模板自身的建设记录，仅用于维护模板；项目实例不需要复制或保留。
 
 **V0.2.0 — Integrated Foundation** 是阶段性集成基线：用于确认框架连接关系、发布状态和可继续实践的基础，不是经过真实项目完整验证的成熟版本。
 
@@ -240,7 +415,7 @@ work/active/REQ-001-taskflow/
 **已验证范围（链接检查更新于 2026-12-05；其余为 2026-11-30 结论）**：
 
 - 静态结构：11 个 Workflow 六节结构完整；模板与 Workflow 双向引用完整；Scenario 与 Workflow 引用有效。
-- 链接检查：2026-12-05 复查，1026 个相对 Markdown 链接及其锚点全部有效。
+- 链接检查：2026-12-05 复查，1025 个相对 Markdown 链接及其锚点全部有效。
 - 技能来源：57 个 Skill 均在索引中登记，均保留许可文件或来源说明。
 - 模拟走查：从 `AGENTS.md` 出发的典型路径（问答、探索、设计、工程初始化、Feature、小改、修复、重构、架构演进、恢复、标准适配、上游变更、知识归并）所需文件和入口均存在。
 

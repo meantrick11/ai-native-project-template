@@ -2,11 +2,11 @@
 
 `work/` 保存项目运行中的动态上下文：待办、具体需求、方案、计划、任务、验证证据和历史记录。跨工作项持续有效的产品或领域结论应经核对后回流到 [`docs/`](../docs/README.md)；执行方法由 [`.agents/`](../.agents/README.md) 维护。
 
-| 路径 | 用途 | 当前状态 |
-|---|---|---|
-| [backlog.md](backlog.md) | 尚未进入执行的候选工作 | 尚无记录 |
-| `active/<工作项 ID>/` | 已立项工作的范围、状态与执行材料 | 当前无真实工作项；需求使用 `REQ-###-<slug>/`，其他类型可用 `BUG-`、`ARCH-`、`INIT-`、`REF-` 等语义化前缀，保证项目内唯一 |
-| `archive/` | 已结束工作项及可追溯材料 | 空目录 |
+| 路径 | 用途 |
+|---|---|
+| [backlog.md](backlog.md) | 尚未进入执行的候选工作 |
+| `active/<工作项 ID>/` | 已立项工作的范围、状态与执行材料；需求使用 `REQ-###-<slug>/`，其他类型可用 `BUG-`、`ARCH-`、`INIT-`、`REF-` 等语义化前缀，保证项目内唯一 |
+| `archive/` | 已结束工作项及可追溯材料 |
 
 Discovery 阶段由 [Discovery Workflow](../.agents/workflows/discovery/WORKFLOW.md) 在需要持久化探索时创建 `active/<工作项 ID>/discovery.md`，使用[Discovery 模板](../.agents/templates/discovery.md)。Discovery 可以发生在正式工作项之前；只有产生需要持续维护的材料时才创建工作项，不创建空占位。探索过程、研究来源、候选方向和未确认假设留在工作项；已确认且长期有效的项目认知回流到 `docs/product/`、`docs/discovery/` 或 `docs/decisions/`。不强制生成大量研究报告，模拟访谈/示意市场材料必须明确标注。
 

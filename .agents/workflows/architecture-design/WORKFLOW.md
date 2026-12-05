@@ -1,6 +1,6 @@
-# Architecture Design Workflow V0.1
+# Architecture Design Workflow
 
-> 状态：V0.1 冻结版（2026-11-30），待真实验证。做项目级技术底座设计：系统整体架构、工程基础设计和架构约束；不面向单个 Requirement 编写 Development SPEC，不默认执行工程初始化或编写业务代码。
+> 做项目级技术底座设计：系统整体架构、工程基础设计和架构约束；不面向单个 Requirement 编写 Development SPEC，不默认执行工程初始化或编写业务代码。
 
 ## 1. Purpose & Deliverables
 
@@ -186,7 +186,7 @@ Fitness Functions 可以在架构阶段定义名称、目的、触发时机和�
 | 文档写作 | [technical-writing](../../skills/technical-writing/SKILL.md)、[writing-design-docs](../../skills/writing-design-docs/SKILL.md) | 编写架构文档、工程标准、评审说明或 ADR；项目模板优先 |
 | 结构契约 | [Architecture Design 模板](../../templates/architecture-design.md) | 架构文档的结构标准；Skill 内部模板不替代 |
 
-### 专业能力覆盖检查（2026-11-30）
+### 专业能力覆盖检查
 
 | 能力 | 现有覆盖 | 处理 |
 |---|---|---|

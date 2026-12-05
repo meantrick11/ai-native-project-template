@@ -1,6 +1,6 @@
-# Verification Workflow V0.1
+# Verification Workflow
 
-> 状态：V0.1 冻结版（2026-11-29；2026-11-30 Scenario 验收依据兼容修订），待真实验证。对已完成任务进行综合验证、独立审查、跨模块集成、端到端验收和必要的系统级质量验证；不替代任务级测试，也不代表发布。
+> 对已完成任务进行综合验证、独立审查、跨模块集成、端到端验收和必要的系统级质量验证；不替代任务级测试，也不代表发布。
 
 ## 1. Purpose & Deliverables
 
@@ -148,7 +148,7 @@
 
 验证完成，意味着 Feature 级验证结论、缺陷状态、证据有效性和技术验收状态已记录，且与代码版本/环境一致；不代表发布、业务验收或交付已经完成。
 
-- **Pass（技术验收）**：所有关键验收项通过，阻塞缺陷关闭，证据与代码/环境一致；可移交 [Delivery Workflow V0.1](../delivery/WORKFLOW.md)。技术 Pass 不等于业务验收或发布。
+- **Pass（技术验收）**：所有关键验收项通过，阻塞缺陷关闭，证据与代码/环境一致；可移交 [Delivery Workflow](../delivery/WORKFLOW.md)。技术 Pass 不等于业务验收或发布。
 - **Pass with Conditions**：仅非阻塞遗留项，条件、owner、关闭期限和风险接受明确；关键验收项失败或未验证、阻塞缺陷未解决时不得条件通过。
 - **Fail**：返回 Implementation 修复，或返回 Technical Design/Requirement 处理设计/需求问题；修复后重新验证受影响范围。
 - **Blocked**：环境、数据、权限、依赖或必要独立审查条件不满足；记录阻塞和恢复条件，不给出虚假 Pass。

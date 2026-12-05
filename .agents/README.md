@@ -6,10 +6,10 @@
 
 | 组成 | 职责 | 入口 |
 |---|---|---|
-| Routing | 识别用户意图、工作项和项目状态，选择 Direct/Workflow/Scenario/Resume | [routing.md](routing.md)（V0.1 冻结） |
-| Scenario | 根据实际工作场景组合 Workflow，决定起点、裁剪、循环、交接和授权 | [场景索引](scenarios/index.md)（V0.1 冻结） |
-| Workflow | 编排一个阶段的触发、步骤、验证、产出及阶段衔接，是项目运行主线 | [工作流规范](workflows/README.md)与[状态索引](workflows/index.md) |
-| Context Protocol | 定义上下文发现、按需加载、传递、恢复、冲突失效和知识回流 | [context-protocol.md](context-protocol.md)（V0.1 冻结） |
+| Routing | 识别用户意图、工作项和项目状态，选择 Direct/Workflow/Scenario/Resume | [routing.md](routing.md) |
+| Scenario | 根据实际工作场景组合 Workflow，决定起点、裁剪、循环、交接和授权 | [场景索引](scenarios/index.md) |
+| Workflow | 编排一个阶段的触发、步骤、验证、产出及阶段衔接，是项目运行主线 | [工作流规范](workflows/README.md)与[Workflow 索引](workflows/index.md) |
+| Context Protocol | 定义上下文发现、按需加载、传递、恢复、冲突失效和知识回流 | [context-protocol.md](context-protocol.md) |
 | Skill | 可被多个 Workflow 调用的可复用执行能力 | [Skill 说明](skills/README.md) |
 | Template | 定义产物应满足的结构契约，由 Workflow 或 Skill 引用 | [Template 说明](templates/README.md) |
 | Tool | 完成读取、编辑、分析或验证等具体动作的工具 | 由执行环境提供；使用前核对实际可用性 |
@@ -35,7 +35,7 @@ Scenario 不重复 Workflow 的专业步骤、质量门禁和 Skill 细节；其
 
 状态与入口：
 
-- Workflow 可用性与状态：[workflows/index.md](workflows/index.md)
+- Workflow 可用性：[workflows/index.md](workflows/index.md)
 - 场景：[scenarios/index.md](scenarios/index.md)
 - 专业能力与来源：[skills/README.md](skills/README.md)、[skills/SOURCES.md](skills/SOURCES.md)
 - 产物结构：[templates/README.md](templates/README.md)
