@@ -171,6 +171,7 @@ flowchart LR
 
 - **产品、领域、架构、模块、交互和决策**：写入 `docs/` 对应目录，并在 [docs/README.md](docs/README.md) 维护知识入口；不要创建第二套知识库。
 - **工程标准**：通用基线见 [docs/standards/README.md](docs/standards/README.md)。技术栈、API、数据库、前端、部署等项目专属规则确认后新增文件，并登记到标准索引。
+- **分支模型**：默认按简化协作；需要版本化发布、发布候选冻结或多环境测试部署时，启用 [Git 分支管理规范](docs/standards/git-branches.md)，并按项目实际补充默认分支、环境和远端协作条件。
 - **Workflow / Scenario / Template**：优先使用现有能力；只有实际工作反复需要且通用能力不足时，才做项目专属扩展。修改已冻结内容需说明原因并重新验证。
 - **Skill**：优先复用现有 Skill；新增时保留来源、commit、许可、依赖和使用限制，并登记到 [Skills 来源索引](.agents/skills/SOURCES.md)。
 - **技术栈与架构**：模板不预设。由项目通过 Architecture Design、Technical Design 和决策记录建立。
@@ -234,12 +235,12 @@ work/active/REQ-001-taskflow/
 | Skills | 57 个，含来源、许可和依赖记录；部分运行环境未安装 |
 | Templates | 11 个项目级产物模板 |
 | Docs 知识地图 | 已建立目录职责、Workflow 读写关系、创建时机和状态规则 |
-| 工程标准 | 通用工程与 Git 基线 V0.1 冻结；项目专属标准待实际项目适配 |
+| 工程标准 | 通用工程与 Git 基线 V0.1 冻结；可选分支管理基线已提供（默认不启用）；项目专属标准待实际项目适配 |
 
-**已验证范围（截至 2026-11-30）**：
+**已验证范围（链接检查更新于 2026-12-05；其余为 2026-11-30 结论）**：
 
 - 静态结构：11 个 Workflow 六节结构完整；模板与 Workflow 双向引用完整；Scenario 与 Workflow 引用有效。
-- 链接检查：1012 个相对 Markdown 链接全部有效。
+- 链接检查：2026-12-05 复查，1026 个相对 Markdown 链接及其锚点全部有效。
 - 技能来源：57 个 Skill 均在索引中登记，均保留许可文件或来源说明。
 - 模拟走查：从 `AGENTS.md` 出发的典型路径（问答、探索、设计、工程初始化、Feature、小改、修复、重构、架构演进、恢复、标准适配、上游变更、知识归并）所需文件和入口均存在。
 
@@ -254,4 +255,4 @@ work/active/REQ-001-taskflow/
 
 - 本模板采用 [MIT License](LICENSE)。
 - 第三方 Skills 保留各自许可与来源；使用前请核对 [.agents/skills/SOURCES.md](.agents/skills/SOURCES.md)。其中 `interactive-graph-visualization`、`review-mermaid-relations`、`review-sequence-diagram` 为项目自有资产，采用 MIT License。
-- 工程标准参考 Conventional Commits 1.0.0、Semantic Versioning 2.0.0、GitHub Flow、Google Engineering Practices、12-Factor App、OWASP ASVS 和 Keep a Changelog 等公开资料；正文为项目自有表述，不复制外部标准全文，具体来源见 [docs/standards/git.md](docs/standards/git.md) 与相关标准文档。
+- 工程标准参考 Conventional Commits 1.0.0、Semantic Versioning 2.0.0、GitHub Flow、GitFlow、Google Engineering Practices、12-Factor App、OWASP ASVS 和 Keep a Changelog 等公开资料；正文为项目自有表述，不复制外部标准全文，具体来源见 [docs/standards/git.md](docs/standards/git.md) 与相关标准文档。
