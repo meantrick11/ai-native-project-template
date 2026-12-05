@@ -146,4 +146,4 @@ Agent 主动识别关键技术问题、研究候选方案、提出推荐与取�
 
 设计基线确认不等于编码授权或实施排期授权。
 
-进入 Implementation Planning 时，复用已确认的 SPEC、相关图表、约束、验收标准、技术决策和未决事项，按需核对，不重复生成已有内容。按 [Implementation Planning](../implementation-plan/WORKFLOW.md) 执行；计划基线经评审和必要授权后，进入 [Implementation](../implementation/WORKFLOW.md)。未建设的验证/交付阶段不得声称已经执行；不自动创建临时流程绕过项目规范。
+进入 Implementation Planning 时，复用已确认的 SPEC、相关图表、约束、验收标准、技术决策和未决事项，按需核对，不重复生成已有内容。按 [Implementation Planning](../implementation-plan/WORKFLOW.md) 执行；计划基线经评审和必要授权后，进入 [Implementation](../implementation/WORKFLOW.md)。未执行的验证/交付阶段不得声称已经执行；不自动创建临时流程绕过项目规范。

@@ -96,7 +96,7 @@
 | 图表 | [plantuml-skill](../../skills/plantuml-skill/SKILL.md)、[flow-diagram](../../skills/flow-diagram/SKILL.md)、[interactive-graph-visualization](../../skills/interactive-graph-visualization/SKILL.md) | 变更涉及复杂流程/关系且文字不足时；简单说明优先文字 |
 | 结构契约 | [Plan 模板](../../templates/plan.md)、[Task 模板](../../templates/task.md) | Plan 与 Task 的结构标准；Skill 内部模板不替代 |
 
-测试框架、命令、目录和工程规范从项目实际工程加载；Skill 示例偏 JS/TS，不代表项目技术栈。TDD 的浏览器 DevTools 部分依赖未安装的 `browser-testing-with-devtools`；需要 UI/浏览器验证时使用项目现有工具。代码审查 Skill 默认假设 git/PR；无 git 时按工作区/变更范围审查。外部 Skill 的默认路径、任务台账、提交/推送和后续阶段不得覆盖本项目规范。
+测试框架、命令、目录和工程规范从项目实际工程加载；Skill 示例偏 JS/TS，不代表项目技术栈。浏览器/UI 验证使用项目现有工具。代码审查 Skill 默认假设 git/PR；无 git 时按工作区/变更范围审查。外部 Skill 的默认路径、任务台账、提交/推送和后续阶段不得覆盖本项目规范。
 
 来源、commit、许可、依赖和使用限制见 [Skills 来源索引](../../skills/SOURCES.md)。
 
@@ -152,6 +152,5 @@
 - 任务级测试缺口未解决、审查问题未处理或验收标准未满足时，不得把任务标记 DONE，也不得进入 Verification。
 - 用户未明确授权后续阶段时，询问下一步安排；说明 [Verification Workflow](../verification/WORKFLOW.md) 的入口和当前状态，不能假装已完成 Feature 验证或交付。
 - 用户授权进入 Verification 时，复用已掌握的 plan、Task 记录、SPEC、结构化契约、任务级测试证据和工程证据，按需核对最新状态，不重复生成已有内容。
-- 后续阶段未建设时，不自动创建临时流程绕过项目规范；只能停留在本阶段，或按用户明确指示做有限推进，并如实说明未执行正式阶段。
 
 单个 Task DONE 不等于批次完成；批次完成不等于 Feature 验收；实施完成不等于发布。所有状态以实际验证证据为准。

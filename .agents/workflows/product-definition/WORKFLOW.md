@@ -86,7 +86,7 @@ Product Definition 优先复用 Discovery 产物和现有 `docs/product/` 文档
 | 记录/决策 | [technical-writing](../../skills/technical-writing/SKILL.md)、[architecture-decision-records](../../skills/architecture-decision-records/SKILL.md) | 编写产品定义、评审记录或产品结构决策时 |
 | 结构契约 | [Product Definition 模板](../../templates/product-definition.md) | 产品定义文档的结构标准；Skill 内部模板不替代 |
 
-产品能力地图、功能架构和信息架构没有找到足够成熟的独立 Skill，使用原生产品设计加图表表达；不自行批量编写低质量 Skill。Dean Peters Product-Manager-Skills 因 CC BY-NC-SA 4.0 未复制；BMAD 方法依赖 runtime，仅作参考。
+产品能力地图、功能架构和信息架构使用原生产品设计加图表表达。
 
 ## 5. Quality Gate
 
@@ -141,6 +141,5 @@ Product Definition 完成，意味着产品愿景/定位、用户/价值、原�
 - 允许在产品结构/范围/关键取舍已获用户确认，剩余市场/价值假设被明确标为非阻塞、有 owner/验证方式/接受风险的情况下建立 Product Definition Baseline；基线不等于市场/价值已验证。
 - 产品定义未获确认、存在阻塞性假设/风险或关键输入不足时，标记 Draft/Blocked，列出补充研究/决策，不伪装为基线。
 - 后续阶段不硬编码为单一 Workflow：根据项目成熟度和 Scenario，将产品定义作为长期上下文交给 [Domain Design](../domain-design/WORKFLOW.md)、[Architecture Design](../architecture-design/WORKFLOW.md) 或 [Requirement Definition](../requirement/WORKFLOW.md)；具体阶段由用户和项目状态决定。
-- 后续阶段未建设或未授权时，不自动创建临时流程绕过项目规范。
 
 Product Definition 不等于详细需求、领域模型或软件架构；所有结论以用户确认和证据状态为准。

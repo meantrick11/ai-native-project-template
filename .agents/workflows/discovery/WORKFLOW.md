@@ -101,10 +101,6 @@ Discovery 可以发生在正式工作项之前；只有在产生需要持续维�
 | 结构契约 | [Discovery 模板](../../templates/discovery.md) | 探索记录的结构标准；Skill 内部模板不替代 |
 | 外部研究 | 项目可用的浏览器/搜索/数据库工具 | 市场、竞品、行业和现有方案研究；来源、日期和适用范围必须记录 |
 
-方法参考（未作为项目 Skill 安装）：BMAD Method 的 `bmad-agent-analyst`、`bmad-brainstorming`、`bmad-deep-recon` 提供业务分析、头脑风暴和决策级研究流程，但依赖 BMAD runtime/`_bmad` 脚本，未直接安装；Dean Peters Product-Manager-Skills 的问题框定、发现流程、JTBD、竞品/市场研究内容质量高，但仓库为 CC BY-NC-SA 4.0，未复制到项目。其方法可作为研究参考，具体产出遵循本项目文档和来源规则。
-
-`discover-market-sizing`（Apache-2.0）等定量市场估算能力已评估，当前不默认安装；需要 TAM/SAM/SOM 或投资级市场估算时再按需引入。
-
 ## 5. Quality Gate
 
 | 检查项 | 通过条件 |
@@ -152,6 +148,5 @@ Discovery 完成，意味着问题、用户/机会、证据和认知缺口足以
 - 如用户明确跳过 Product Definition 进入 [Requirement Definition](../requirement/WORKFLOW.md)，需说明产品定义阶段未执行，并确认目标用户、问题/机会、价值和证据基础足够。
 - 若认知基础不足，列出需要补充的研究、访谈、实验或证据，不强行进入下一阶段。
 - 已确认项目认知需用户确认；Agent 推断、模拟材料和待验证假设不得写成项目事实。
-- 后续阶段未建设时，不自动创建临时流程绕过项目规范。
 
 Discovery 不产出正式产品需求、领域模型或技术架构；这些由后续阶段在授权范围内完成。

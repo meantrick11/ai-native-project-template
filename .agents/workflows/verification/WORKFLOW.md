@@ -100,7 +100,7 @@
 | 记录与图表 | [technical-writing](../../skills/technical-writing/SKILL.md)、[review-mermaid-relations](../../skills/review-mermaid-relations/SKILL.md)、[review-sequence-diagram](../../skills/review-sequence-diagram/SKILL.md) | 编写验证记录、缺陷说明或复杂集成关系图时 |
 | 结构契约 | [Verification 模板](../../templates/verification.md) | 验证记录的结构标准；Skill 内部模板不替代 |
 
-测试框架、命令、环境、数据准备和发布工具从项目实际工程加载；Workflow 不绑定语言、框架或平台。`webapp-testing` 需要 Playwright Python 与 Chromium；SAST 需要 Semgrep/SonarQube/CodeQL；性能测试需要项目实际 Lighthouse/APM/负载工具；安装 Skill 不等于这些工具已安装或已执行。API Contract Testing 没有专用 Skill，使用现有 `api-and-interface-design` 加项目 OpenAPI/JSON Schema/Pact 等工具。独立审查按风险决定，可由其他 Agent、人类评审或结对审查完成；当前项目不假设 subagent 一定存在。外部 Skill 的默认路径、任务台账、提交/推送和发布流程不得覆盖本项目规范。
+测试框架、命令、环境、数据准备和发布工具从项目实际工程加载；Workflow 不绑定语言、框架或平台。`webapp-testing` 需要 Playwright Python 与 Chromium；SAST 需要 Semgrep/SonarQube/CodeQL；性能测试需要项目实际 Lighthouse/APM/负载工具；安装 Skill 不等于这些工具已安装或已执行。API Contract Testing 使用现有 `api-and-interface-design` 加项目 OpenAPI/JSON Schema/Pact 等工具。独立审查按风险决定，可由其他 Agent、人类评审或结对审查完成；不假设 subagent 一定存在。外部 Skill 的默认路径、任务台账、提交/推送和发布流程不得覆盖本项目规范。
 
 来源、commit、许可、依赖和使用限制见 [Skills 来源索引](../../skills/SOURCES.md)。
 
@@ -154,6 +154,5 @@
 - **Blocked**：环境、数据、权限、依赖或必要独立审查条件不满足；记录阻塞和恢复条件，不给出虚假 Pass。
 - 低风险需求允许自审 + 实际验证；高风险、安全、数据迁移或重大架构变更缺少必要独立审查时，不得给出无条件 Pass。
 - 默认在验证完成后停止，汇报技术结论、业务验收状态、缺陷、证据、未覆盖范围和下一步；用户未授权时不进入交付。
-- 后续阶段未建设时，不自动创建临时流程绕过项目规范。
 
 Feature 技术验证通过不等于业务验收或发布就绪；发布还可能需要部署验证、用户验收、回滚演练和运营准备。所有结论以实际验证证据为准。

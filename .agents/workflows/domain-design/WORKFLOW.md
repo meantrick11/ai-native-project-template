@@ -134,19 +134,7 @@ Domain Design 将产品定义、用户场景和现有领域认知转化为可讨
 | 记录/决策 | [technical-writing](../../skills/technical-writing/SKILL.md)、[architecture-decision-records](../../skills/architecture-decision-records/SKILL.md) | 编写领域设计、评审记录或重要语义决策时 |
 | 结构契约 | [Domain Design 模板](../../templates/domain-design.md) | 领域设计文档的结构标准；Skill 内部模板不替代 |
 
-DDD 技能默认使用代码/GLOSSARY/ADR 等工程约定；本项目以 `docs/domain/` 和项目模板为准。战术 DDD（聚合、值对象、工厂、仓储、领域服务）不默认安装；按业务语义需要选择，不把代码结构当领域模型。Event Storming/Ontology 不是必选流程。
-
-**专业能力覆盖检查**
-
-| 能力 | 现有覆盖 | 处理 |
-|---|---|---|
-| 术语挑战、边界案例、术语/ADR 纪律 | `domain-modeling` | 直接使用；输出路径按项目规范 |
-| 统一语言、行为/边界、领域事件 | DDD Skills（ubiquitous language、entity、event storming、bounded context、context mapping、subdomain、domain event） | 按行为密集型领域选用 |
-| 概念分类、层级、类型/实例、属性、约束、逆/传递关系 | `ontology`（Stanford 7-step） | 使用概念方法；TypeScript 映射不进入技术设计 |
-| 多重归属、对称关系、定义域/值域、时间有效性、关系约束 | 现有 Skills 未系统覆盖 | 由本 Workflow 的“知识密集型领域建模”检查表补充，不新增低质量 Skill |
-| 完整 Ontology/OWL/Protégé、推理引擎 | 不作为项目要求 | 仅在确有语义推理需求时研究专门工具，不默认引入 |
-
-未发现需要新增的成熟独立 Skill：`ontology` 已覆盖知识建模主方法，DDD Skills 覆盖行为/边界，其余缺口由 Workflow 检查表补足；不安装低采用率或重复能力的 Skill。
+DDD 技能默认使用代码/GLOSSARY/ADR 等工程约定；项目以 `docs/domain/` 和项目模板为准。战术 DDD（聚合、值对象、工厂、仓储、领域服务）按业务语义需要选择，不把代码结构当领域模型。Event Storming/Ontology 不是必选流程。
 
 ## 5. Quality Gate
 
@@ -197,6 +185,5 @@ Domain Design 完成，意味着领域范围、统一语言、概念/对象/关�
 - 已确认领域模型作为后续阶段的语义基线；下游可补充实现细节，但核心术语、规则、关系、生命周期或边界需要改变时，返回 Domain Design 确认并更新基线，再同步受影响的 Requirement、Architecture、Technical Design、Implementation 和 Verification 文档。
 - 下游发现领域模型与场景/实现冲突时，记录变更请求、影响和证据，不静默修改领域语义，也不在后续文档中另建一套术语或规则。
 - 领域设计未获确认、存在关键语义冲突或阻塞性边界问题时，标记 Draft/Blocked，不伪装为基线。
-- 后续阶段未建设或未授权时，不自动创建临时流程绕过项目规范。
 
 Domain Design 负责业务语义与领域模型，不等于数据库设计、ORM Entity 设计、API Schema、软件模块设计或技术架构。

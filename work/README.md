@@ -55,4 +55,4 @@ Architecture Design 阶段由 [Architecture Design Workflow](../.agents/workflow
 
 Scenario 恢复规则与本节一致，不在各 Scenario 中重复定义字段和通用恢复流程。
 
-工作项完成后，按 [Consolidation Workflow](../.agents/workflows/consolidation/WORKFLOW.md) 核对交付与证据，更新项目文档和决策记录，处理遗留事项，再按工作项规范归档；存在未完成的必要验收或阻塞事项时不伪装为完整交付归档。目录迁移与归档规则尚未细化，届时依据实际工作需要制定。
+工作项完成后，按 [Consolidation Workflow](../.agents/workflows/consolidation/WORKFLOW.md) 核对交付与证据，更新项目文档和决策记录，处理遗留事项，再按工作项规范归档；存在未完成的必要验收或阻塞事项时不伪装为完整交付归档。

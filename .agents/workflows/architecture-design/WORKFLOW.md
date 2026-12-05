@@ -49,7 +49,7 @@ Architecture Design 在 Product Definition、Domain Design 和必要的 Requirem
 
 架构基线确认不等于工程已初始化。Architecture Design 只确定工程基础设计和约束，不默认创建仓库结构、安装依赖、搭建 CI/CD 或编写业务代码。
 
-对于 Greenfield 项目，架构基线可以作为后续 Engineering Initialization Scenario 的输入；工程初始化通过现有 Implementation Planning、Implementation、Verification 和 Consolidation 等 Workflow 组合完成。本轮不新增独立 Engineering Initialization Workflow，也不提前建设 Scenario。架构文档应列出初始化所需输入和验收条件，但不在架构阶段执行初始化。
+对于 Greenfield 项目，架构基线可以作为后续 Engineering Initialization Scenario 的输入；工程初始化通过现有 Implementation Planning、Implementation、Verification 和 Consolidation 等 Workflow 组合完成。架构文档应列出初始化所需输入和验收条件，但不在架构阶段执行初始化。
 
 ## 2. Required Context
 
@@ -186,20 +186,7 @@ Fitness Functions 可以在架构阶段定义名称、目的、触发时机和�
 | 文档写作 | [technical-writing](../../skills/technical-writing/SKILL.md)、[writing-design-docs](../../skills/writing-design-docs/SKILL.md) | 编写架构文档、工程标准、评审说明或 ADR；项目模板优先 |
 | 结构契约 | [Architecture Design 模板](../../templates/architecture-design.md) | 架构文档的结构标准；Skill 内部模板不替代 |
 
-### 专业能力覆盖检查
-
-| 能力 | 现有覆盖 | 处理 |
-|---|---|---|
-| Architecture Trade-off Analysis | ADR、grilling、brainstorming + 原生质量属性场景/ATAM 风格走查 | 由 Workflow 原生执行；不新增专门 Skill |
-| Technology Selection | 原生候选比较 + ADR + architecture-patterns | 由 Workflow 原生执行；不绑定技术栈 |
-| Data Architecture | database-schema-designer 覆盖 schema/约束/索引；数据所有权/一致性由原生分析 | 系统级数据边界在架构阶段，物理 schema 留给 Technical Design |
-| Modular Architecture | architecture-patterns、codebase-design、ddd-bounded-context | 直接复用；无需新 Skill |
-| Engineering Foundation Design | ci-cd-and-automation、测试 Skills、observability、原生仓库/工程结构设计 | 分散覆盖 + Workflow 清单；不新增低质量 Skill |
-| Repository Structure | codebase-onboarding 分析现状；原生设计 | 由 Workflow 原生执行；不绑定具体目录模板 |
-| Testing Architecture | test-driven-development 测试金字塔、e2e-testing-patterns、webapp-testing | 覆盖测试分层/策略；具体测试留给后续阶段 |
-| Architecture Fitness Functions | 原生约束设计；实施阶段用 CI/静态分析/架构测试实现 | 架构阶段定义约束和验证信号，不执行自动化 |
-
-未发现需要新增的成熟独立 Skill：现有架构、ADR、数据、模块、CI/CD、测试、可观测性和安全 Skills 已覆盖主要方法，缺口由 Workflow 清单/原生分析补足。外部候选（如 architecture trade-off/fitness function 专用 Skill）采用度、许可或适用性不足，未引入；不提前安装特定技术栈 Skills。详细来源与限制见 [Skills 来源索引](../../skills/SOURCES.md)。
+来源、commit、许可、依赖和使用限制见 [Skills 来源索引](../../skills/SOURCES.md)。
 
 **能力调用约束：** 外部 Skills 提供专业方法和执行能力，但其内置工作流、默认产物路径、Git 操作和后续阶段不能覆盖当前项目规范。存在冲突时进行必要适配；无法安全适配时停止使用该 Skill。
 

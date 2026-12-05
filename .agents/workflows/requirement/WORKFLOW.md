@@ -75,7 +75,7 @@ Agent 应主动分析、提出建议并选择合适的专业方法，不机械�
 | Mermaid 时序图评审 | [review-sequence-diagram](../../skills/review-sequence-diagram/SKILL.md) | 用 Mermaid 画时序后，检查参与者、主路径、分支、异步、失败回写和可读性 |
 | 交互原型 | [prototype](../../skills/prototype/SKILL.md) | 需要验证逻辑/状态模型或 UI 方向时；只做 throwaway 原型，不进入生产代码 |
 | 最终文档结构 | [项目需求模板](../../templates/requirement.md) | 所有正式需求文档的结构标准；Skill 内部模板不替代它 |
-| 项目事实 | [docs/](../../../docs/README.md) | 产品、领域、发现、决策的权威来源 |
+| 长期项目认知 | [docs/](../../../docs/README.md) | 产品、领域、发现、决策的已确认权威来源；实际行为以代码、配置和运行环境为准 |
 
 来源、commit、许可、依赖和使用限制见 [Skills 来源索引](../../skills/SOURCES.md)。图表只在帮助理解时使用；不要求每种图都生成。
 
@@ -137,4 +137,4 @@ Agent 根据实际问题选择能力，不强制调用全部 Skills。涉及图�
 
 需求基线确认不等于技术设计或编码授权。
 
-进入 Technical Design 时，复用已确认的需求文档、相关图表、约束、验收标准及未决事项，按需核对，不重复生成已有内容。按 [Technical Design](../technical-design/WORKFLOW.md) 执行；其设计基线确认后，可继续进入 [Implementation Planning](../implementation-plan/WORKFLOW.md)。未建设的后续阶段不得声称已经执行。
+进入 Technical Design 时，复用已确认的需求文档、相关图表、约束、验收标准及未决事项，按需核对，不重复生成已有内容。按 [Technical Design](../technical-design/WORKFLOW.md) 执行；其设计基线确认后，可继续进入 [Implementation Planning](../implementation-plan/WORKFLOW.md)。未执行的后续阶段不得声称已经执行。

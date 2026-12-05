@@ -81,8 +81,6 @@
 
 **能力调用约束：** 外部 Skills 提供方法和执行能力，但其内置工作流、默认产物路径、任务台账、Git 操作和后续阶段不能覆盖当前项目规范。存在冲突时做必要适配；无法安全适配时停止使用。Agent 根据实际缺口选择能力，不强制调用全部 Skills。
 
-方法参考（未作为项目 Skill 安装）：Superpowers `writing-plans`、GitHub Spec Kit `tasks`、OpenAI Codex ExecPlans、Compound Engineering `ce-plan`。其任务尺寸、依赖排序、[P] 并行标记、living plan/decision log、按 user story 分组等方法已按需吸收；默认路径、强制 TDD 文件级步骤、issue tracker、执行 handoff 等与当前阶段冲突，不直接采用。
-
 来源、commit、许可、依赖和使用限制见 [Skills 来源索引](../../skills/SOURCES.md)。
 
 ## 5. Quality Gate
