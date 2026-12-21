@@ -91,6 +91,8 @@
 
 ## 7. Execution Record
 
+<!-- 有机器验证时只引用运行编号、覆盖范围、异常和可复跑入口。原始日志留在本机。独立审查、业务验收按实际来源另记。 -->
+
 由执行 Agent 在 Implementation 阶段持续维护。
 
 ### 7.1 Implementation Summary

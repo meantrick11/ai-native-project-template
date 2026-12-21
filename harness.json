@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "required": ["context", "harness"],
+  "checks": {
+    "context": {
+      "argv": ["{python}", "-B", ".harness/check_context.py"],
+      "parser": "exit"
+    },
+    "harness": {
+      "argv": ["{python}", "-B", "-m", "unittest", "discover", "-s", ".harness", "-p", "test_*.py", "-v"],
+      "parser": "unittest",
+      "timeout": 180
+    }
+  }
+}

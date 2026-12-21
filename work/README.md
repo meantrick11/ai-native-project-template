@@ -8,6 +8,8 @@
 | `active/<工作项 ID>/` | 已立项工作的范围、状态与执行材料；需求使用 `REQ-###-<slug>/`，其他类型可用 `BUG-`、`ARCH-`、`INIT-`、`REF-` 等语义化前缀，保证项目内唯一 |
 | `archive/` | 已结束工作项及可追溯材料 |
 
+[本地验证](../.harness/README.md)的原始输出保留在 `.cache/harness/`。工作项引用稳定复跑入口和已审阅的长期证据。收尾时先完成记录与归档变更，再验证最终工作树。最新轮次编号通过交接消息传递，避免回写导致输入再次变化。
+
 Discovery 阶段由 [Discovery Workflow](../.agents/workflows/discovery/WORKFLOW.md) 在需要持久化探索时创建 `active/<工作项 ID>/discovery.md`，使用[Discovery 模板](../.agents/templates/discovery.md)。Discovery 可以发生在正式工作项之前；只有产生需要持续维护的材料时才创建工作项，不创建空占位。探索过程、研究来源、候选方向和未确认假设留在工作项；已确认且长期有效的项目认知回流到 `docs/product/`、`docs/discovery/` 或 `docs/decisions/`。不强制生成大量研究报告，模拟访谈/示意市场材料必须明确标注。
 
 Product Definition 阶段由 [Product Definition Workflow](../.agents/workflows/product-definition/WORKFLOW.md) 在需要持久化时创建 `active/<工作项 ID>/product-definition.md`，使用[Product Definition 模板](../.agents/templates/product-definition.md)。产物定义目标用户/问题、价值/差异化、范围/边界、产品能力形态、成功指标和关键假设；不编写详细功能、领域模型、架构或技术选型。已确认产品认知回流到 `docs/product/` 和决策记录；未确认内容留在工作项。

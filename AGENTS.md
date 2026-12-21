@@ -9,6 +9,7 @@
 | [README.md](README.md) | 面向人的项目说明与入口 |
 | [AGENTS.md](AGENTS.md) | Agent 启动入口、核心行为原则和导航 |
 | [.agents/](.agents/README.md) | 执行体系地图：Routing、Scenario、Workflow、Context Protocol、Skill、Template |
+| [Harness](.harness/README.md) · [检查配置](harness.json) | 已接入的机器检查、证据复核和 Git 预检。运行前审阅项目命令 |
 | [docs/](docs/README.md) | 长期项目认知、规则、架构、标准和决策 |
 | [work/](work/README.md) | 当前工作项目标、契约、计划、任务、状态和证据 |
 | 代码 / 配置 / 测试 / 运行环境 | 实际实现和运行行为 |
@@ -38,6 +39,8 @@
 - **Minimum Necessary Constraints**：采用最小必要流程和约束，避免重复规则和过度治理；保留授权、安全、质量、真实性和关键业务约束。
 
 ## 4. Execution & Collaboration
+
+- 对实施任务先明确计划、范围和验收标准，再逐项执行。按 [Harness](.harness/README.md) 运行已审查的必检项。验证失败或过期时停止交付，技术通过、独立审查与人工决定分开记录。汇报只列变化、证据、风险和待决定事项。
 
 - Agent 负责识别问题、研究方案、提出建议、执行专业工作并验证结果；不把普通判断转化为用户负担。
 - 用户/负责人确认重要方向、基线和高影响取舍；已明确授权的 Scenario 在门禁满足时持续推进，不逐阶段询问。

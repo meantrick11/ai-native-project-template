@@ -4,6 +4,8 @@
 
 创建权威文档后，把入口链接补入下表对应行。本表是 `docs/` 的发现入口和导航视图，不在各目录另建第二份索引，也不另立执行规则；具体读写边界、质量门禁和产物路径以对应 Workflow、Context Protocol 和 `docs/standards/README.md` 为准。
 
+工程规则从[标准索引](standards/README.md)查找。要确认哪些规则已被程序检查，请查看[项目配置](../harness.json)和[执行说明](../.harness/README.md)。
+
 ## 1. 知识地图
 
 | 目录 | 维护什么 | 入口与创建时机 |

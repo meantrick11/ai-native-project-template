@@ -23,4 +23,6 @@ Workflow 应引用 [Skill](../skills/README.md) 和 [Template](../templates/READ
 
 预设目录描述可能的阶段，并非固定串行流程；阶段内允许回退和迭代。各 Workflow 的专业步骤、质量门禁和交接以其自身文件为准，Scenario 只决定组合、起点、裁剪、循环和回退。
 
+实施、综合验证、交付和归并的 Quality Gate 可调用[项目检查](../../.harness/README.md)。机器检查只覆盖配置声明的条件，Workflow 中的审查与授权要求仍然有效。
+
 新增或启用 Workflow 时，先提供实际流程文件与可检查的退出条件，再更新[索引](index.md)及根目录路由引用。项目专属 Workflow 只在通用 Workflow 不足且实际工作反复需要时建立，沿用六节契约并引用现有 Skill/Template，不复制通用规则或新增治理层。

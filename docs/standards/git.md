@@ -111,6 +111,8 @@
 
 ## 10. 自动化（按需）
 
+模板提供 [本地预检](../../.harness/README.md)。`preflight` 复核最近一次证据并检查分支和候选差异。提交前用 `--staged --subject "type(scope): 描述"` 核对真实暂存范围及标题结构。此命令不安装 Hook，不提交或推送，不能证明远端保护已启用。
+
 - commitlint、Git hooks、CI 检查属于按需工具，默认不安装或配置。
 - 使用 commitlint 时，推荐 `@commitlint/config-conventional`；其类型、长度等规则由项目调整。
 - 工具失败不应被绕过；如无法执行，说明原因和替代验证。

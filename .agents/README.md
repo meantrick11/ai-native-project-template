@@ -41,3 +41,4 @@ Scenario 不重复 Workflow 的专业步骤、质量门禁和 Skill 细节；其
 - 产物结构：[templates/README.md](templates/README.md)
 - 长期知识归属：[docs/README.md](../docs/README.md)
 - 工作项状态与恢复：[work/README.md](../work/README.md)
+- 执行验证：[Harness 手册](../.harness/README.md) 与 [项目必检项](../harness.json)。Workflow 决定何时需要验证，脚本只判定已配置的项目。
