@@ -4,6 +4,19 @@
 
 用一组可复跑的机器检查支持现有 Workflow。工作项状态仍由 `index.md` 维护，Plan 管调度，Task 管执行。Harness 不写任务状态，不代签验收，不执行提交、推送或归档。
 
+## 模块边界
+
+`harness.py` 处理参数、命令分派与退出码。复制整个 `.harness/`，仅复制入口无法运行。当前支持的命令见下表，未来阶段计划不代表已可用功能。
+
+| 模块 | 负责 | 接入时的变化 |
+| --- | --- | --- |
+| [config](harness_core/config.py) | 校验 v1 配置与工作目录 | 在 harness.json 选择本项目命令 |
+| [runner](harness_core/runner.py) | 启动进程，返回退出状态、原始输出和耗时 | 无 Git、任务和证据写入依赖 |
+| [results](harness_core/results.py) | 规范化日志，判定 exit 与 unittest | 新解析器在此扩展并同步配置校验 |
+| [evidence](harness_core/evidence.py) | 保存和复核指定输入的证据 | 由调用者提供快照，复核复用同一判定逻辑 |
+| [repository](harness_core/repository.py) 与 [subject](harness_core/subject.py) | Git 快照、缓存隔离、索引预检与独立标题检查 | 当前交付预检仍沿用 main、master 保护规则 |
+| [workflow](harness_core/workflow.py) | 编排单轮验证与复核 | 不改变项目 Workflow 或工作项状态 |
+
 ## 首次接入
 
 1. 使用 Python 3.11+ 和 Git。在已有项目逐项合并 `.harness/`、[harness.json](../harness.json)、`.gitignore` 的 `.cache/` 规则与 Workflow 引用。不要覆盖已有配置。

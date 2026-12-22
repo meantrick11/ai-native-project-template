@@ -8,6 +8,10 @@
 
 ### 1. 获取模板
 
+复制时完整保留 `.harness/harness_core/` 与入口脚本。排除源仓库的 `.cache/`、工作项和归档内容，保留 `work/README.md` 及 active、archive 目录结构。若整仓生成新项目，先识别并排除模板维护记录，保留目标项目已有记录。不要继承其他项目的验收结果或授权。
+
+可先参考 [复制适配测试](test_modules.py)。它在临时 Git 仓库中更换检查命令和工作目录，验证五个入口，再改写日志确认审计拒绝。实际接入还要执行目标项目的真实检查并验证一个应失败的场景，记录未覆盖的部分。
+
 | 方式 | 适用 | 操作 |
 |---|---|---|
 | GitHub 模板仓库 | 新项目 | 仓库已启用模板功能时，点击 “Use this template” → “Create a new repository”；或使用 `gh repo create <project> --template <owner>/<template-repo> --private` |
