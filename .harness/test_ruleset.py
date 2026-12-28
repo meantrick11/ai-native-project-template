@@ -108,6 +108,19 @@ class Sandbox(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(self.root)
 
+    def test_new_project_from_windows_checkout(self):
+        # 空项目会扫描整个复制目录，已有仓库只检查变更会掩盖 CRLF。
+        template = Path(__file__).resolve().parents[1]
+        shutil.copytree(template / ".harness", self.root / ".harness")
+        shutil.copyfile(template / ".gitattributes", self.root / ".gitattributes")
+        self.commit("chore: 准备模板副本")
+        clone = self.root.parent / "windows"
+        self.git("-c", "core.autocrlf=true", "clone", "-q", ".", str(clone))
+        for p in (clone / ".harness").rglob("*"):
+            if p.suffix in (".md", ".py"):
+                self.assertIsNone(ruleset.inspect_file(p.relative_to(clone).as_posix(),
+                                  p.read_bytes(), ruleset.DEFAULT), p.name)
+
     def test_lifecycle_clone(self):
         shutil.copytree(Path(__file__).parent, self.root / ".harness")
         shutil.copyfile(Path(__file__).resolve().parents[1] / ".gitattributes", self.root / ".gitattributes")

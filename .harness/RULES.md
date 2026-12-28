@@ -31,7 +31,7 @@ rules.json 的文件规则与质量映射可独立叠加。tasks 与固定 gover
 - `text` 和 `forbid` 可分别替换[默认模式](harness_core/ruleset.py)。前者匹配文本路径，检查 UTF-8、无 BOM、LF、空字符、冲突标记与疑似私钥头。后者匹配路径或其分段，拦截环境文件、私钥和常见依赖产物。忽略文件不参与交付扫描。规则不覆盖所有可能的凭据，不能替代专业检查。
 - quality 仅给固定必检命令标明用途。Lint、类型、单测都通过原 runner 执行。先审阅 argv 和解析器。退出码检查不能证明跑过特定用例。命名语义、设计合理性、异常处理是否正确仍交给审查者。
 - `rules` 展示扫描问题、实际验证轮次、质量映射、Git 策略与 Hooks 状态。VERIFIED 来自当前输入的复核，RERUN 表示缺少有效证据。NOT_CONFIGURED 与 NOT_INSTALLED 不得当作通过。命令返回成功也不代表获准交付，仍看 ready 和 gate。
-- 在 Windows 合并模板的 [.gitattributes](../.gitattributes) 规则，保留目标仓库其他约定。确保工作项元数据检出为 LF。请勿为通过校验全局更改 Git 换行选项。
+- 在 Windows 合并模板的 [.gitattributes](../.gitattributes) 规则，保留目标仓库其他约定。确保工作项元数据、.harness 下的 Python 脚本与 Markdown 手册检出为 LF。只复制工具到空项目时，这些文件也会进入首次扫描。请勿为通过校验全局更改 Git 换行选项。
 
 Git 可另配 `git-policy.json`，例如 `{"protected":["trunk"],"types":["feat","fix","chore"],"branch_pattern":"(feat|fix|archive)/.+"}`。正则匹配整个分支，记得覆盖归档分支。未提供时保护 main、master，检查提交标题基本结构。自动模式中工作项 ID 必须是分支独立路径段，标题带 `[ID]`。只有传入 --subject 或启用 commit-msg Hook 才能检查实际标题。
 
