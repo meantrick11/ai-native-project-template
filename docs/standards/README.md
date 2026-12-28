@@ -1,5 +1,7 @@
 # Project Engineering Standards
 
+> [v0.5.3 可选规则与自动工作项](../../.harness/RULES.md)提供独立的 task 命令。启用 rules.json 的 tasks 时，task.json 记录生命周期，index.md 仅作导航，不同时启用 governance.json。下文固定阶段与角色签名约定仅用于原工作流。
+
 > 这里记录项目当前采用的工程约定和质量要求；Workflow 决定何时执行，Skill 提供专业方法，Tool 负责按需自动验证。
 
 [Harness 手册](../../.harness/README.md)说明本地验证和交付预检。[项目检查配置](../../harness.json)列明必检范围。已有文字规范不会自动转成脚本检查。

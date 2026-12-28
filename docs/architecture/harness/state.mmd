@@ -1,0 +1,31 @@
+stateDiagram-v2
+  state "准备计划" as Plan
+  state "等待必要批准" as Approval
+  state "实施" as Work
+  state "验证" as Test
+  state "技术通过" as Pass
+  state "等待必要验收" as Accept
+  state "可交付候选" as Candidate
+  state "集成复验" as Merge
+  state "已交付" as Shipped
+  state "已归档" as Done
+  state "阻塞" as Hold
+  [*] --> Plan
+  Plan --> Approval : 需要新增授权
+  Approval --> Plan : 驳回或范围变化
+  Approval --> Work : 批准且输入未变
+  Plan --> Work : 已授权且门禁满足
+  Work --> Test : 形成候选
+  Test --> Work : 失败且允许返工
+  Test --> Hold : 缺环境或重试耗尽
+  Hold --> Plan : 核对依据后重新定位
+  Test --> Pass : 必测证据有效
+  Pass --> Accept : 需要人工验收
+  Accept --> Work : 驳回
+  Accept --> Candidate : 明确验收
+  Pass --> Candidate : 策略允许且其余门禁满足
+  Candidate --> Merge : 获得集成授权
+  Merge --> Test : 基线变化或复验失败
+  Merge --> Shipped : 回归通过且获发布授权并核实目标
+  Shipped --> Done : 知识归并和交付记录齐全
+  Done --> [*]

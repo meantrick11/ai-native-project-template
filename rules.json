@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "changed",
+  "quality": {
+    "structure": "context",
+    "regression": "harness",
+    "workflow": "workflow_docs"
+  }
+}

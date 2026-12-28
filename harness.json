@@ -1,7 +1,11 @@
 {
   "version": 1,
-  "required": ["context", "harness"],
+  "required": ["context", "harness", "workflow_docs"],
   "checks": {
+    "workflow_docs": {
+      "argv": ["{python}", "-B", ".harness/check_workflows.py"],
+      "parser": "exit"
+    },
     "context": {
       "argv": ["{python}", "-B", ".harness/check_context.py"],
       "parser": "exit"

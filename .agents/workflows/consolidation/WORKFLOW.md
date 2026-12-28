@@ -1,5 +1,7 @@
 # Consolidation Workflow
 
+> 下文涉及 index.md 状态维护、手工拆分任务和归档操作时，按项目模式执行。[自动任务模式](../../../.harness/RULES.md)使用 plan.json 与 task.json，index.md 仅作导航。通过 task 命令迁移状态和移动归档，保留本页的业务判断与质量要求。
+
 > 在一次研发工作完成后，将已确认、已实现或已确认但尚未实现且具有长期价值的认知归并到项目长期上下文，校准现有文档，处理遗留事项并归档工作项；不生成新的总结知识库。
 
 ## 1. Purpose & Deliverables

@@ -1,0 +1,50 @@
+{
+  "item": "ARCH-005-harness",
+  "project_checks": [
+    "workflow_docs",
+    "harness",
+    "context"
+  ],
+  "route": [
+    "implementation",
+    "verification",
+    "delivery",
+    "consolidation"
+  ],
+  "stages": {
+    "implementation": {
+      "files": [
+        "plan.md"
+      ],
+      "roles": []
+    },
+    "verification": {
+      "files": [
+        "verification.md"
+      ],
+      "roles": [
+        "review"
+      ]
+    },
+    "delivery": {
+      "files": [
+        "delivery.md"
+      ],
+      "roles": [
+        "human"
+      ]
+    },
+    "consolidation": {
+      "files": [
+        "index.md"
+      ],
+      "roles": [
+        "human"
+      ]
+    }
+  },
+  "contract": {
+    "path": "iterations.md",
+    "approval": false
+  }
+}

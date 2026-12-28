@@ -2,11 +2,26 @@
 
 **一套可随项目演进的 Agent 研发 Harness。** 让接手任务的 Agent 找到项目依据、按计划工作，用可复跑的检查支持验收，并把下一次接手需要的信息留在仓库里。
 
-[快速开始](#快速开始) · [项目接入指南](.harness/ADOPTION.md) · [检查命令与证据](.harness/README.md) · [工作流索引](.agents/workflows/index.md) · [实战案例](.harness/CASES.md)
+[快速开始](#快速开始) · [项目接入指南](.harness/ADOPTION.md) · [检查命令与证据](.harness/README.md) · [工作流索引](.agents/workflows/index.md) · [实战案例](.harness/CASES.md) · [计划契约与恢复](.harness/CONTRACTS.md)
 
-> **当前工作树包含未发布的本地验证工具。** 最近发布的 v0.3.0 提供项目接入流程。要使用下方命令，请先确认所选版本包含 `.harness/harness.py` 和 `harness.json`。
+> **v0.5.3 已通过项目负责人验收。** 本版交付到 [feat/v0.5-h02-gates](https://github.com/meantrick11/ai-native-project-template/tree/feat/v0.5-h02-gates) 分支。获取时请显式选择该分支，记录实际提交 SHA。版本号不代表已创建 Git 标签或 GitHub Release。
+
+## v0.5.3 使用入口
+
+第一次使用可跟随 [PocketList 新项目示例](.harness/NEW-PROJECT.md)，用一个 Python 标准库项目体验计划、失败反例、真实验证和验收。
+
+| 场景 | 应继承的配置 | 交付检查 |
+| --- | --- | --- |
+| 项目已有任务管理 | harness.json，按需启用 rules.json 文件规则 | verify、audit、preflight。未配置治理时 gate 仅检查技术条件 |
+| 固定工作项和阶段角色 | 另配 governance.json，状态保存在 index.md | 按阶段核对产物及签名后 ready、gate |
+| 一个工作项对应一个任务分支 | rules.json 启用 tasks，不复制 governance.json | task 命令维护 task.json，验收封存后复验并运行 ready、gate |
+
+
+先运行 `python -B .harness/harness.py rules` 查看启用的文件检查、质量命令和 Hooks 状态。详见[通用规则与自动工作项](.harness/RULES.md)。本仓库启用文件规则并沿用原治理工作项。新项目可选自动工作项模式，支持任务分支、审批记录、返工、验收封存、集成后归档及回执恢复。两个工作流互斥。
 
 ## 工作原理
+
+想了解设计取舍与后续建设方向，请读[项目级 Harness 架构愿景](docs/architecture/project-harness.md)。六张图展示上下文、编排、执行控制、验证、交付与经验回流，并区分已有能力和规划。
 
 模板自身也使用这套工具。入口和可复用模块的边界见[检查手册](.harness/README.md)，[复制适配测试](.harness/test_modules.py)展示如何换用项目自己的命令。模板维护工作项位于 `work/active/`，接入时只继承管理约定和目录结构。
 
@@ -17,7 +32,7 @@ flowchart TD
     U["用户提出目标与授权范围"] --> A["AGENTS.md · 启动与路由"]
     A --> R{"需要哪条路径？"}
     R -->|直接问答| Q["回答问题"]
-    R -->|继续工作| I["读取 index.md"]
+    R -->|继续工作| I["按治理模式恢复状态"]
     R -->|多阶段| S["Scenario 组合阶段"]
     R -->|单阶段| W["Workflow 规定产物与门禁"]
     S --> W
@@ -51,7 +66,7 @@ python -B .harness/harness.py verify
 python -B .harness/harness.py summary
 ```
 
-默认应看到 `context` 和 `harness` 两项。前者核对工作项结构和引用，后者在隔离仓库中回归测试检查器。**两项通过只说明模板自检通过。** 项目接入时需把构建、单测、API 或端到端测试等实际需求映射成自己的必检项。
+默认三项为工作项引用检查 `context`、工具回归 `harness` 和工作流文档检查 `workflow_docs`。模板自检无法证明业务可用。新项目按[接入指南](.harness/ADOPTION.md)选择模式并注册自己的测试。自动任务未验收时 ready 应拒绝放行。交付前用 `gate --staged` 核对暂存内容和当前阶段。
 
 | 你现在想做什么 | 从这里开始 |
 | --- | --- |
@@ -79,7 +94,7 @@ flowchart TD
 
 例如，测试通过后新增了一个未跟踪的配置文件。即使常规 Git 差异没有列出它，`audit` 也会发现验证输入已改变。核对文件后重新运行 `verify`。交付前在开发分支执行 `preflight`，暂存后可用 `--staged` 检查实际提交范围。
 
-原始日志仅保存在本机，长期证据应先审阅、脱敏，再纳入工作项并重新验证。工具不自动改变任务状态、代签验收或推送代码。需要强制执行时，项目还需部署独立的受保护 CI 和分支规则。
+原始日志仅保存在本机，长期证据应先审阅、脱敏，再纳入工作项并重新验证。仅显式 task 操作改变自动任务状态。工具不会代签验收或推送代码。需要强制执行时，项目还需部署独立的受保护 CI 和分支规则。
 
 ## 仓库地图
 
@@ -89,7 +104,7 @@ flowchart TD
 | [.agents/](.agents/README.md) | [路由](.agents/routing.md)、[上下文协议](.agents/context-protocol.md)、场景、工作流、技能和产物模板 |
 | [harness.json](harness.json) · [.harness/](.harness/README.md) | 项目检查策略、执行器、证据复核与回归测试 |
 | [docs/](docs/README.md) | 长期知识、架构决策与[工程标准](docs/standards/README.md) |
-| [work/](work/README.md) | 工作项状态、计划、任务、验证和归档。整体状态以工作项 index.md 为准 |
+| [work/](work/README.md) | 工作项状态、计划、任务、验证和归档。固定模式读 index.md，自动模式读 task.json 与 Git 历史 |
 | `.cache/harness/` | 本机验证轮次，默认不进入 Git，不能作为跨设备唯一证据 |
 
 ## 参与模板建设

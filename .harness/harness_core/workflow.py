@@ -1,4 +1,4 @@
-from . import evidence
+from . import evidence, environment, ruleset
 from .config import policy
 from .repository import cache, snapshot
 from .runner import execute
@@ -15,6 +15,8 @@ def audit(root, path):
 
 def verify(root):
     specs = policy(root)
+    environment.ensure(root)
+    ruleset.enforce(root)
     base = cache(root)
     start = snapshot(root)
     path = evidence.begin(base)

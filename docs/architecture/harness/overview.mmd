@@ -1,0 +1,18 @@
+flowchart TB
+  U["用户 · 目标和授权"] -->|提出任务| A["Agent · 理解和执行"]
+  C["① 上下文管理"] -->|提供已核对的依据| O["② 工作编排"]
+  A -->|请求选择路径| O
+  O -->|选择方法与工具| K["③ 能力供给"]
+  O -->|声明动作和前置条件| G["④ 执行控制"]
+  K -->|提供可用操作| G
+  G -->|允许后执行| X["候选成果"]
+  X -->|固定输入| V["⑤ 独立验证"]
+  V -->|失败原因与复核结果| G
+  G -->|满足迁移条件| S["⑥ 状态与交付"]
+  S -->|已确认的进度与决策| C
+  S -->|异常与成本| F["⑦ 反馈演进"]
+  F -->|复验后更新知识| C
+  classDef core fill:#eef2ff,stroke:#405aca,color:#1e3876
+  classDef verify fill:#e4f6ec,stroke:#24845d,color:#165839
+  class O,G core
+  class V,S verify

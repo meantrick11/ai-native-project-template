@@ -4,7 +4,7 @@
 
 创建权威文档后，把入口链接补入下表对应行。本表是 `docs/` 的发现入口和导航视图，不在各目录另建第二份索引，也不另立执行规则；具体读写边界、质量门禁和产物路径以对应 Workflow、Context Protocol 和 `docs/standards/README.md` 为准。
 
-工程规则从[标准索引](standards/README.md)查找。要确认哪些规则已被程序检查，请查看[项目配置](../harness.json)和[执行说明](../.harness/README.md)。
+工程规则从[标准索引](standards/README.md)查找。要确认哪些规则已被程序检查，请查看[项目配置](../harness.json)、[规则覆盖](../.harness/RULES.md)和[执行说明](../.harness/README.md)。
 
 ## 1. 知识地图
 
@@ -12,7 +12,7 @@
 |---|---|---|
 | `product/` | 产品愿景、定位、价值、目标用户、范围、原则，以及已确认的能力地图、功能架构和信息架构 | 首个已确认产品基线出现时按主题创建，如 `vision.md`、`positioning.md`、`capabilities.md`；在本行登记入口 |
 | `domain/` | 统一语言、领域概念/对象、关系语义、业务规则/不变量、生命周期/事件、子域与限界上下文 | 首个已确认领域基线出现时创建，如 `ubiquitous-language.md`、`domain-model.md`、`boundaries.md`；在本行登记入口 |
-| `architecture/` | 系统上下文、边界、结构、关键机制、质量属性约束、部署运行方式和关键架构视图 | 首个已确认架构基线出现时创建，如 `overview.md`、`system-context.md`、`deployment.md`；在本行登记入口 |
+| `architecture/` | 系统上下文、边界、结构、关键机制、质量属性约束、部署运行方式和关键架构视图 | [模板自身的 Harness 架构愿景](architecture/project-harness.md)；目标项目的架构基线确认后另行登记 |
 | `modules/` | 已确认的模块职责、接口约定、依赖规则和复用边界 | 首个已确认模块约定出现时创建，可按模块分文件或使用 `module-map.md`；在本行登记入口 |
 | `standards/` | 项目适用的工程、测试、构建、安全、依赖、配置、Git、发布等长期标准 | 已有[规范索引](standards/README.md)；项目专属标准确认后新增文件并在索引登记，通用基线不重复复制 |
 | `design/` | 交互与体验设计的长期约定：设计原则、交互模式、视觉/可用性基线 | 首个经确认、跨工作项复用的设计约定出现时创建，如 `design-principles.md`、`interaction-patterns.md`；在本行登记入口 |

@@ -1,5 +1,7 @@
 # Work Context：工作项入口
 
+> [v0.5.3 可选规则与自动工作项](../.harness/RULES.md)提供独立的 task 命令。启用 rules.json 的 tasks 时，task.json 记录生命周期，index.md 仅作导航，不同时启用 governance.json。下文固定阶段与角色签名约定仅用于原工作流。
+
 `work/` 保存项目运行中的动态上下文：待办、具体需求、方案、计划、任务、验证证据和历史记录。跨工作项持续有效的产品或领域结论应经核对后回流到 [`docs/`](../docs/README.md)；执行方法由 [`.agents/`](../.agents/README.md) 维护。
 
 | 路径 | 用途 |
@@ -36,7 +38,7 @@ Architecture Design 阶段由 [Architecture Design Workflow](../.agents/workflow
 
 ## 工作项状态与恢复（Scenario 兼容）
 
-`index.md` 是工作项整体状态的唯一入口，不新建 Scenario 状态文件或上下文数据库。场景定义见 [Scenario 索引](../.agents/scenarios/index.md)。状态语义（当前事实、已确认目标/设计、已实施、已验证、已交付等）见 [分层上下文协议](../.agents/context-protocol.md)；本文件只定义状态字段和恢复规则。已有工作项至少应能识别以下信息；字段可内联在现有 index 章节中，不强制新增模板：
+固定工作项以 `index.md` 为整体状态入口。自动模式以 `task.json` 的事件与 Git 事实为准，不新建 Scenario 状态文件或上下文数据库。场景定义见 [Scenario 索引](../.agents/scenarios/index.md)。状态语义（当前事实、已确认目标/设计、已实施、已验证、已交付等）见 [分层上下文协议](../.agents/context-protocol.md)；本文件只定义状态字段和恢复规则。已有工作项至少应能识别以下信息；字段可内联在现有 index 章节中，不强制新增模板：
 
 - Scenario：`project-bootstrap` / `engineering-initialization` / `feature-development` / `maintenance` / `architecture-evolution`，或直接调用的 Workflow。
 - 当前阶段/Workflow：正在执行或等待进入的阶段。

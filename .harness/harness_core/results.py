@@ -1,4 +1,5 @@
 import re
+import json
 
 from .validation import require
 
@@ -14,6 +15,15 @@ def normalize(raw, root):
 def evaluate(spec, code, raw, root):
     log = normalize(raw, root)
     require(type(code) is int and code == 0, f"退出码 {code}")
+    if spec["parser"] == "groups":
+        groups = json.loads(log)
+        expected = spec["groups"]
+        require(isinstance(groups, dict) and set(groups) == set(expected)
+                and all(name.strip() and isinstance(row, dict)
+                        and set(row) == {"passed", "failed", "skipped"}
+                        and all(type(n) is int and n >= 0 for n in row.values())
+                        and row["passed"] and not row["failed"]
+                        for name, row in groups.items()), "测试组缺失、失败或无有效用例")
     if spec["parser"] == "unittest":
         runs = re.findall(rb"(?m)^Ran (\d+) tests? in ", log)
         require(len(runs) == 1 and int(runs[0]) > 0 and

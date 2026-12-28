@@ -1,5 +1,7 @@
 # Implementation Planning Workflow
 
+> 下文涉及 index.md 状态维护、手工拆分任务和归档操作时，按项目模式执行。[自动任务模式](../../../.harness/RULES.md)使用 plan.json 与 task.json，index.md 仅作导航。通过 task 命令迁移状态和移动归档，保留本页的业务判断与质量要求。
+
 > 将已确认的有效实施依据和必要的 SPEC/设计结论转化为可执行、可协调、可验证的 plan 与 task contract；不编写完整业务代码。
 
 ## 1. Purpose & Deliverables

@@ -1,0 +1,3 @@
+work/**/index.md text eol=lf
+work/**/plan.json text eol=lf
+work/**/task.json text eol=lf

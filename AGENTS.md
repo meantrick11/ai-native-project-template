@@ -40,6 +40,10 @@
 
 ## 4. Execution & Collaboration
 
+- 先用 rules 确认[生效范围](.harness/RULES.md)。启用自动工作项时使用 task 子命令，不手改事件。固定工作项继续使用 index.md 阶段约定。不要把文件检查、技术通过或本地归档解释成发布授权。
+- 接手时可用 workspace 确认副本，用 environment 核对已声明的环境条件。配置了 [计划契约](.harness/CONTRACTS.md) 时先看 plan 和 brief，按判据复核实际断言。人工进度、技术判定、业务验收分别记录。
+- 已接入 [项目门禁](.harness/GOVERNANCE.md) 时，先用 status 核实当前工作项和阶段。交付前执行 verify、ready 和 gate，提交前用 gate --staged 核对范围。仅 ALLOW 可继续对应操作，缺失、未知或拒绝须披露。通过门禁不自动取得提交、推送或发布授权。
+
 - 对实施任务先明确计划、范围和验收标准，再逐项执行。按 [Harness](.harness/README.md) 运行已审查的必检项。验证失败或过期时停止交付，技术通过、独立审查与人工决定分开记录。汇报只列变化、证据、风险和待决定事项。
 
 - Agent 负责识别问题、研究方案、提出建议、执行专业工作并验证结果；不把普通判断转化为用户负担。

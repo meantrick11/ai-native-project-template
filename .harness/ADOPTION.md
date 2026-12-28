@@ -1,8 +1,20 @@
 # 将 Harness 接入项目
 
+> [v0.5.3 可选规则与自动工作项](RULES.md)提供独立的 task 命令。启用 rules.json 的 tasks 时，task.json 记录生命周期，index.md 仅作导航，不同时启用 governance.json。下文固定阶段与角色签名约定仅用于原工作流。
+
 [模板首页](../README.md) · [机器检查手册](README.md) · [交给 Agent 执行](#9-交给-agent-执行)
 
 ## 接入步骤
+
+目标仓库先用 workspace 定位，必要时配置[计划、环境与恢复](CONTRACTS.md)。已存在计划材料的项目可先沿用旧配置，待准备好 v1 契约后再启用。
+
+先排除模板自己的 governance.json、rules.json 和维护记录，选择目标项目所需路径。
+
+- 只接入验证时，替换 harness.json 的命令，验证正常通过、故意失败和证据失效。ready 需要治理配置。
+- 使用固定阶段时，按[治理配置迁移](GOVERNANCE.md)执行 inspect、adapt、审阅草案、apply，再验证产物缺失会阻断 ready。
+- 使用自动任务时，按[新项目实操](NEW-PROJECT.md)配置 rules.json 的 tasks。跳过 apply，验收前 ready 应阻断，验收后复验再检查。
+
+默认分支可能尚未包含 v0.5.3。使用本版时先选取 feat/v0.5-h02-gates 分支或对应提交。
 
 本模板提供可继承的研发体系。按项目现状选择获取方式和适配路径；适配只负责接入，不替代后续产品、领域、架构或工程工作。
 
@@ -186,11 +198,13 @@ git diff
 在 .agents/README.md 记录模板来源和接入范围；
 不裁剪 Skill、不重跑已有有效的产品/架构/工程工作；
 核对 .harness/、harness.json 和缓存忽略规则，先列出将执行的命令与权限。
-接入后运行 doctor、verify 和 summary，明确区分模板自检与业务覆盖。
+明确选择治理模式，不混用 governance.json 和 rules.json 的 tasks。接入后运行 doctor、rules、verify 和 summary，明确区分模板自检与业务覆盖。
 确认项目 README 无模板声明残留，已有内容未被覆盖。汇报差异、证据和待决定事项。
 ```
 
 ### 10. 适配后的日常使用
+
+下文目录树和阶段产物以固定模式为例。自动模式的最小文件集见[示例](NEW-PROJECT.md)。
 
 适配完成后，正常描述目标即可，由 [Routing](../.agents/routing.md) 选择路径：
 
@@ -205,7 +219,7 @@ git diff
 
 以上是可能路径，不是新的路由规则；适配完成不等于获得后续产品研发、工程实施或发布授权。
 
-需要持久工作时在 `work/active/<工作项 ID>/` 保存产物、状态和证据；`index.md` 是工作项整体状态的唯一入口。需要用户确认的基线、重大取舍、生产发布、数据迁移和权限变更仍需明确授权。已确认的长期认知按 [Context Protocol](../.agents/context-protocol.md) 回流 `docs/`；正式关闭前由 Consolidation 校准。
+需要持久工作时在 `work/active/<工作项 ID>/` 保存产物、状态和证据；固定模式使用 `index.md`，自动模式通过 `task show` 和 `task.json` 恢复进度。需要用户确认的基线、重大取舍、生产发布、数据迁移和权限变更仍需明确授权。已确认的长期认知按 [Context Protocol](../.agents/context-protocol.md) 回流 `docs/`；正式关闭前由 Consolidation 校准。
 
 ### 11. 持续适配（项目演进中）
 
@@ -235,7 +249,7 @@ git diff
 | Feature | Scenario | `requirement.md` → `spec.md` → `plan.md` → `tasks/` → 代码/测试 → `verification.md` → `delivery.md` | 需求/设计中的长期规则回流；过程材料留在 `work/` |
 | Consolidation | Workflow | 更新 `index.md`、`docs/` 和决策记录；处理 backlog；归档工作项 | 只保留当前有效认知和可追溯历史 |
 
-典型工作项目录：
+固定模式的典型工作项目录
 
 ```text
 work/active/REQ-001-taskflow/

@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 
 from .validation import require
+from . import git_policy
 
 
 def git(root, *args, data=None, env=None):
@@ -32,11 +33,13 @@ def head(root):
     return refs or None
 
 
-def snapshot(root):
+def snapshot(root, *, exclude=None):
     # 记录实际工作树内容，暂存与否不改变验证对象。
     names = git(root, "ls-files", "--cached", "--others", "--exclude-standard", "-z")
     sha = hashlib.sha256()
     for name in sorted(set(names.split(b"\0")) - {b""}):
+        if name.decode() == exclude:
+            continue
         path = root / name.decode()
         require(not path.is_symlink() and path.resolve().is_relative_to(root)
                 and not path.is_dir(), f"不支持链接或子模块 {path}")
@@ -47,10 +50,10 @@ def snapshot(root):
                 branch=git(root, "branch", "--show-current").decode().strip())
 
 
-def preflight(root, delivery=False, staged=False):
+def preflight(root, delivery=False, staged=False, candidate=None):
     branch = git(root, "branch", "--show-current").decode().strip()
     if delivery:
-        require(branch and branch not in ("main", "master"), "请使用独立工作分支")
+        git_policy.branch(branch, git_policy.load(root))
     require(not git(root, "ls-files", "-u"), "存在未解决的合并冲突")
     objects = git(root, "rev-parse", "--path-format=absolute", "--git-path", "objects")
     # 在独立索引和对象目录中模拟提交，连未跟踪文件一起检查。
@@ -63,6 +66,9 @@ def preflight(root, delivery=False, staged=False):
         git(root, "read-tree", head(root) or "--empty", env=env)
         git(root, "add", "-A", "--", ".", env=env)
         git(root, "diff", "--cached", "--check", env=env)
+        if candidate:
+            require(not git(root, "diff", "--cached", "--name-only", "-z", candidate, "--", env=env),
+                    "候选提交树与已验证文件不一致")
         if staged:
             args = ("diff", "--cached", "--raw", "--no-abbrev", "--no-renames", "-z")
             actual = git(root, *args)

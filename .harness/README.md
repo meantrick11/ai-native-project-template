@@ -1,8 +1,10 @@
 # 项目级 Harness
 
-[项目首页](../README.md) · [完整接入指南](ADOPTION.md) · [经验回流](CASES.md)
+[项目首页](../README.md) · [完整接入指南](ADOPTION.md) · [门禁、状态、签名与 Hooks](GOVERNANCE.md) · [经验回流](CASES.md)
 
-用一组可复跑的机器检查支持现有 Workflow。工作项状态仍由 `index.md` 维护，Plan 管调度，Task 管执行。Harness 不写任务状态，不代签验收，不执行提交、推送或归档。
+用一组可复跑的机器检查支持现有 Workflow。默认固定工作项仍以 `index.md` 为阶段入口。可选[自动任务与规则覆盖](RULES.md)使用 task.json 事件并支持显式创建分支及移动归档。两种模式都不代签、不自动提交或推送。
+
+[新项目实操](NEW-PROJECT.md)演示工作项的创建与交付。[计划与可靠性指南](CONTRACTS.md)说明可选契约、环境检查、配置恢复和候选树比对。命令只对当前项目运行。
 
 ## 模块边界
 
@@ -10,11 +12,16 @@
 
 | 模块 | 负责 | 接入时的变化 |
 | --- | --- | --- |
+| [ruleset](harness_core/ruleset.py) 与 [coverage](harness_core/coverage.py) | 文件规则、质量映射、执行覆盖 | rules.json 可选 |
+| [tasks](harness_core/tasks.py)、[状态机](harness_core/task_state.py)、[存储](harness_core/task_store.py)、[归档](harness_core/task_archive.py) | 单工作项迁移、封存与本地 Git 恢复 | 配置基线和必检项 |
+| [contracts](harness_core/contracts.py) 与 [control](harness_core/control.py) | 计划适配、判据覆盖、变更检测和阶段摘要 | 在治理配置选择契约 |
+| [environment](harness_core/environment.py) | 环境变量与工具存在性检查 | 仅填名称和副作用声明 |
+| [workspace](harness_core/workspace.py) 与 [adoption](harness_core/adoption.py) | 本地版本核对与首次配置恢复 | 不自动修改远端 |
 | [config](harness_core/config.py) | 校验 v1 配置与工作目录 | 在 harness.json 选择本项目命令 |
 | [runner](harness_core/runner.py) | 启动进程，返回退出状态、原始输出和耗时 | 无 Git、任务和证据写入依赖 |
 | [results](harness_core/results.py) | 规范化日志，判定 exit 与 unittest | 新解析器在此扩展并同步配置校验 |
 | [evidence](harness_core/evidence.py) | 保存和复核指定输入的证据 | 由调用者提供快照，复核复用同一判定逻辑 |
-| [repository](harness_core/repository.py) 与 [subject](harness_core/subject.py) | Git 快照、缓存隔离、索引预检与独立标题检查 | 当前交付预检仍沿用 main、master 保护规则 |
+| [repository](harness_core/repository.py) 与 [git_policy](harness_core/git_policy.py) | Git 快照、缓存隔离、索引预检与标题检查 | git-policy.json 可配置分支和类型 |
 | [workflow](harness_core/workflow.py) | 编排单轮验证与复核 | 不改变项目 Workflow 或工作项状态 |
 
 ## 首次接入
@@ -32,11 +39,17 @@ python -B .harness/harness.py preflight
 
 | 入口 | 结果与失败处理 |
 | --- | --- |
+| rules | 检查规则覆盖、项目文件、已有质量命令、人工边界和 Hooks 状态 |
+| task -h | 查看自动模式的创建、状态迁移、封存、归档及恢复命令 |
+| workspace / environment | 核对副本和环境。缺失必要条件或声明受控副作用时 environment 返回非零 |
+| plan / brief | 固定模式配置 contract 或自动模式完成计划草案后检查并显示摘要。brief 不是放行命令 |
+| recover preview / recover resume --intent 摘要 | 核对或恢复已审阅草案的首次配置写入 |
+| candidate --ref 完整提交SHA | 复核技术证据和本地提交树，报告不代表远端已核实 |
 | doctor | 核对仓库、配置、工作目录、缓存隔离和快照可读性。不会试运行项目命令 |
 | verify | 新建一轮并逐项运行。非零退出、超时、无法启动、解析失败、输入漂移均阻断。修复后重新运行 |
 | audit | 只复核当前工作树最近一轮的输入、配置、退出码、原始输出和规范化日志。最近一轮失败或中断时禁止回退旧成功 |
 | summary | 先 audit，再显示检查名、退出码、耗时与本机位置。汇报时只摘录关键信息 |
-| preflight | 先 audit，在临时 Git 索引和对象目录中对整个工作树模拟暂存并运行差异检查，最后再 audit。拒绝游离 HEAD、main、master 和冲突 |
+| preflight | 先 audit，在临时 Git 索引和对象目录中模拟暂存并运行差异检查，最后再 audit。拒绝游离 HEAD、保护分支和冲突。技术预检不涵盖阶段与签名，另运行 gate |
 
 提交前人工核对目标文件，选择性暂存后运行 `python -B .harness/harness.py preflight --staged --subject "feat(core): 新增检查"`。这会额外检查标题结构和非空暂存差异是否与预检候选相同。若工作区混入其他任务，请先隔离，不要为了通过检查把其他改动一起提交。检查不会修改真实暂存区。标题内容与提交授权仍需人工确认。
 
