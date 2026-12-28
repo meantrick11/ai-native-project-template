@@ -4,7 +4,7 @@
 
 [快速开始](#快速开始) · [项目接入指南](.harness/ADOPTION.md) · [检查命令与证据](.harness/README.md) · [工作流索引](.agents/workflows/index.md) · [实战案例](.harness/CASES.md) · [计划契约与恢复](.harness/CONTRACTS.md)
 
-> **v0.5.3 已通过项目负责人验收。** 本版交付到 [feat/v0.5-h02-gates](https://github.com/meantrick11/ai-native-project-template/tree/feat/v0.5-h02-gates) 分支。获取时请显式选择该分支，记录实际提交 SHA。版本号不代表已创建 Git 标签或 GitHub Release。
+> **[v0.5.3 发布说明](https://github.com/meantrick11/ai-native-project-template/releases/tag/v0.5.3)** · 新项目建议固定使用 [v0.5.3 标签](https://github.com/meantrick11/ai-native-project-template/tree/v0.5.3)，按 [PocketList 示例](.harness/NEW-PROJECT.md) 跑通首次交付。跟进后续变更请查看 `master`。
 
 ## v0.5.3 使用入口
 

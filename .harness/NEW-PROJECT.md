@@ -7,7 +7,7 @@
 在空的练习目录执行 PowerShell，确保两个目标目录都不存在。
 
 ```powershell
-git clone --single-branch --branch feat/v0.5-h02-gates https://github.com/meantrick11/ai-native-project-template.git template-src
+git clone --single-branch --branch v0.5.3 https://github.com/meantrick11/ai-native-project-template.git template-src
 git -C template-src rev-parse HEAD
 New-Item -ItemType Directory -Path PocketList -ErrorAction Stop
 Copy-Item -LiteralPath template-src/.harness -Destination PocketList/.harness -Recurse
